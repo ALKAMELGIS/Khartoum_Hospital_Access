@@ -57,10 +57,34 @@ function glow(svg,id){
   const f=svg.append("defs").append("filter").attr("id",id).attr("x","-30%").attr("y","-30%").attr("width","160%").attr("height","160%");
   f.append("feGaussianBlur").attr("stdDeviation",16);return `url(#${id})`;
 }
+
+/* Grey street basemap (CARTO Positron, OpenStreetMap data) aligned to a d3.geoMercator projection.
+   g: group in base (untransformed) coordinates; w,h: viewport; t: current d3 zoom transform. */
+const TILE="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png";
+function tiles(g,proj,w,h,t){
+  t=t||d3.zoomIdentity;const S=proj.scale(),[tx,ty]=proj.translate();
+  const W=2*Math.PI*S*t.k,z=Math.max(0,Math.min(19,Math.round(Math.log2(W/256)))),n=2**z,ts=W/n;
+  const ox=t.k*(tx-Math.PI*S)+t.x,oy=t.k*(ty-Math.PI*S)+t.y,L=[];
+  for(let i=Math.floor(-ox/ts);i<=Math.floor((w-ox)/ts);i++)for(let j=Math.floor(-oy/ts);j<=Math.floor((h-oy)/ts);j++){
+    if(j<0||j>=n)continue;const x=((i%n)+n)%n;L.push({k:`${z}/${x}/${j}`,z,x,y:j,i})}
+  const bs=ts/t.k,bx=tx-Math.PI*S,by=ty-Math.PI*S;
+  g.selectAll("image").data(L,d=>d.k).join(e=>e.append("image").attr("href",d=>TILE.replace("{s}","abcd"[(d.x+d.y)%4]).replace("{z}",d.z).replace("{x}",d.x).replace("{y}",d.y))
+      .attr("preserveAspectRatio","none").style("opacity",0).call(e=>e.transition().duration(300).style("opacity",1)))
+    .attr("x",d=>bx+d.i*bs-.25/t.k).attr("y",d=>by+d.y*bs-.25/t.k).attr("width",bs+.5/t.k).attr("height",bs+.5/t.k);
+}
+/* basemap + faded surroundings + soft glow + translucent locality, in the atlas style */
+function basemap(g,proj,path,loc,w,h,id){
+  const tg=g.append("g").attr("class","tiles").style("filter","grayscale(1) contrast(.92)");tiles(tg,proj,w,h);
+  g.append("path").attr("d",`M-20000,-20000H20000V20000H-20000Z`+path(loc)).attr("fill-rule","evenodd").attr("fill","#eceff1").attr("opacity",.62);
+  const gl=glow(g,id);g.append("path").datum(loc).attr("d",path).attr("fill","none").attr("stroke","#1d2a2a").attr("stroke-width",6).attr("opacity",.10).attr("filter",gl);
+  g.append("path").datum(loc).attr("d",path).attr("fill","#fff").attr("fill-opacity",.38).attr("stroke","#5f6b72").attr("stroke-width",1.1).attr("vector-effect","non-scaling-stroke");
+  return tg;
+}
+function credit(sel){sel.html('Basemap © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>')}
 const fmt=(v,d=1)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const fint=v=>Math.round(v).toLocaleString("en-US");
 function lang(){let q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("kh_lang")}catch(e){}
   const L=(q||s)==="ar"?"ar":"en";try{localStorage.setItem("kh_lang",L)}catch(e){}document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";return L}
 function switchLang(L){try{localStorage.setItem("kh_lang",L==="ar"?"en":"ar")}catch(e){}const u=new URL(location.href);u.searchParams.set("lang",L==="ar"?"en":"ar");location.replace(u.toString())}
-window.KH={C,CLS,tcol,dcol,load,openSet,solve,stats,hospital,star,glow,fmt,fint,lang,switchLang};
+window.KH={tiles,basemap,credit,C,CLS,tcol,dcol,load,openSet,solve,stats,hospital,star,glow,fmt,fint,lang,switchLang};
 })();

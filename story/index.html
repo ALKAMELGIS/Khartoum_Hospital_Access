@@ -56,6 +56,7 @@ html[lang=ar] h1{letter-spacing:0;line-height:1.35}
 html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .credit{position:fixed;inset-inline-start:32px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--ink3);z-index:5}
+.osm{position:fixed;inset-inline-end:24px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--ink3);z-index:5;margin:0}.osm a{color:var(--ink3)}
 .load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;font:600 18px var(--serif);color:var(--ink2);transition:opacity .4s}
 .load.gone{opacity:0;pointer-events:none}
 svg text{font-family:var(--sans)}
@@ -81,7 +82,7 @@ svg text{font-family:var(--sans)}
 <section class="text" aria-live="polite"><p class="kick" id="kick"></p><h1 id="title"></h1><div class="body" id="body"></div><div class="ends" id="ends"></div></section>
 <aside class="key" id="key"></aside>
 <div class="nav"><button id="prev" type="button" aria-label="Back"><span class="arr">←</span></button><button id="next" type="button"><span id="nextl"></span><span class="arr">→</span></button></div>
-<p class="credit" id="credit"></p>
+<p class="credit" id="credit"></p><p class="osm" id="osm"></p>
 <div class="tip" id="tip"></div>
 <script>
 const AR=LANG==="ar";const C=KH.C;
@@ -183,10 +184,9 @@ function layout(){
 }
 function draw(){
   svg.selectAll("*").remove();
-  const gl=KH.glow(svg,"glow");
+
   L.base=svg.append("g");
-  L.base.append("path").datum(D.loc).attr("d",path).attr("fill","#1d2a2a").attr("opacity",.16).attr("filter",gl);
-  L.base.append("path").datum(D.loc).attr("d",path).attr("fill","#fff").attr("stroke","#7c8784").attr("stroke-width",.8);
+  KH.basemap(L.base,proj,path,D.loc,W,+svg.attr("height"),"glow");
   svg.append("clipPath").attr("id","clip").append("path").datum(D.loc).attr("d",path);
   L.map=svg.append("g");
   L.hex=L.map.append("g").attr("clip-path","url(#clip)").attr("opacity",0);
@@ -321,7 +321,7 @@ KH.load("../").then(d=>{D=d;
   S.s0=KH.solve(D,KH.openSet(D,"S0"));S.s1=KH.solve(D,KH.openSet(D,"S1b"));S.sr=KH.solve(D,KH.openSet(D,"S1b",D.robust));
   S.st0=KH.stats(D,S.s0,5);S.st1=KH.stats(D,S.s1,5);S.str=KH.stats(D,S.sr,5);
   S.dsh=[0,0,0,0];for(let i=0;i<D.n;i++){const d=S.s1.t[i]-S.s0.t[i];S.dsh[d<=.005?0:d<=2?1:d<=4?2:3]+=D.dem.pop[i]/D.P*100}
-  svg=d3.select("#vis");layout();draw();
+  KH.credit(d3.select("#osm"));svg=d3.select("#vis");layout();draw();
   const m=/step-(\d+)/.exec(location.hash);go(m?+m[1]-1:0,true);
   document.getElementById("load").classList.add("gone");
   let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();draw();render(STEPS[cur].s,true)},150)});

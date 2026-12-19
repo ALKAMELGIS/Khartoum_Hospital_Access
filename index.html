@@ -39,6 +39,7 @@ html[lang=ar] h1{letter-spacing:0;line-height:1.3}
 .btns a.p{background:var(--ink);color:#fff;border-color:var(--ink)}
 html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
 #mini{width:100%;height:min(560px,62vh);display:block;direction:ltr}
+.osm{font-size:11px;color:var(--ink3);text-align:center;margin:8px 0 0}.osm a{color:var(--ink3)}
 .mtog{display:flex;gap:0;border:1px solid var(--ink);width:max-content;margin:0 auto}
 .mtog button{border:0;background:none;padding:7px 14px;font:600 14px var(--sans);cursor:pointer;color:var(--ink)}
 .mtog button.on{background:var(--ink);color:#fff}
@@ -75,7 +76,7 @@ footer code{font-size:13px;background:#fff;padding:2px 5px}
     <p class="by" id="by"></p>
     <div class="btns"><a class="p" href="story/" id="bStory"></a><a href="web/" id="bMap"></a></div>
   </div>
-  <div><svg id="mini" role="img" aria-label="Map of Khartoum Locality"></svg><div class="mtog" id="mtog"></div></div>
+  <div><svg id="mini" role="img" aria-label="Map of Khartoum Locality"></svg><div class="mtog" id="mtog"></div><p class="osm" id="osm"></p></div>
 </section>
 <section class="nums" id="nums"></section>
 <h2 id="hExp"></h2>
@@ -125,10 +126,9 @@ function paint(){q("#mtog").querySelectorAll("button").forEach(b=>b.classList.to
   dots.transition().duration(600).attr("fill",i=>KH.tcol(S.t[i]));
   fac.selectAll("*").remove();
   D.fac.forEach(f=>{const [x,y]=proj(f.xy);if(f.h)KH.hospital(fac,x,y,{closed:mode!=="S0"&&D.closed.S1b.includes(f.code),size:13});else if(mode==="plan"&&D.robust.includes(f.code))KH.star(fac,x,y,{rec:1,area:260})})}
-KH.load("").then(d=>{D=d;const svg=d3.select("#mini");const r=svg.node().getBoundingClientRect();
+KH.load("").then(d=>{D=d;KH.credit(d3.select("#osm"));const svg=d3.select("#mini");const r=svg.node().getBoundingClientRect();
   proj=d3.geoMercator().fitExtent([[10,10],[r.width-10,r.height-10]],{type:"Feature",geometry:D.loc});const path=d3.geoPath(proj);
-  const gl=KH.glow(svg,"g1");svg.append("path").datum(D.loc).attr("d",path).attr("fill","#1d2a2a").attr("opacity",.16).attr("filter",gl);
-  svg.append("path").datum(D.loc).attr("d",path).attr("fill","#fff").attr("stroke","#7c8784").attr("stroke-width",.8);
+  KH.basemap(svg.append("g"),proj,path,D.loc,r.width,r.height,"g1");
   const rs=d3.scaleSqrt().domain([0,30000]).range([0,8]);
   dots=svg.append("g").selectAll("circle").data(d3.range(D.n).sort((a,b)=>D.dem.pop[b]-D.dem.pop[a])).join("circle").attr("cx",i=>proj(D.dem.xy[i])[0]).attr("cy",i=>proj(D.dem.xy[i])[1]).attr("r",i=>Math.max(1.6,rs(D.dem.pop[i]))).attr("stroke","#fff").attr("stroke-width",.5).attr("fill","#ccc");
   fac=svg.append("g");paint();let k=1;auto=setInterval(()=>{mode=MODES[k++%3][0];paint()},3200);window.READY=1});
