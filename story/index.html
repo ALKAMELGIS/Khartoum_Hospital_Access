@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="../assets/khs.js?v=4"></script>
+<script src="../assets/khs.js?v=5"></script>
 <script>window.LANG=KH.lang()</script>
 <style>
 /* VOICE a guided read: one finding per step, the numbers from the paper
@@ -90,6 +90,8 @@ const T=(en,ar)=>AR?ar:en;
 const CH=[{n:3,c:C.tealD,en:"Before the war",ar:"قبل الحرب"},{n:4,c:C.war,en:"April 2023",ar:"أبريل 2023"},
   {n:3,c:C.rec,en:"Rebuilding access",ar:"استعادة الوصول"},{n:3,c:C.indigo,en:"What holds",ar:"ما يصمد"},{n:1,c:C.ink,en:"Explore",ar:"استكشف"}];
 const nm=c=>{const f=D.byCode[c];return AR?f.ar:f.en};
+const SH={C2:["Jarash","جرش"],C6:["Dar Al-Fouad","دار الفؤاد"],C10:["Best Care","بست كير"],C25:["Site C25","الموقع C25"],C17:["Hope Clinic","عيادة الأمل"],C14:["Al-Sejana","السجانة"],H2:["Ibrahim Malik","إبراهيم مالك"],H4:["Turkish","التركي"],H6:["Soba","سوبا"],H7:["Bashayir","بشائر"],H8:["Ibn Sina","ابن سينا"],H11:["Khartoum","الخرطوم"]};
+const sh=c=>SH[c]?SH[c][AR?1:0]:nm(c);
 let D,S={},W,H,proj,path,svg,L={},cur=-1,box;
 document.getElementById("langb").textContent=AR?"English":"عربي";
 document.getElementById("langb").onclick=()=>KH.switchLang(LANG);
@@ -239,7 +241,7 @@ function drawFac(st,dur){
   // labels
   (st.labels||[]).forEach((c,k)=>{const f=D.byCode[c];const [x,y]=proj(f.xy);const right=AR?x<(box[0][0]+box[1][0])/2:x<(box[0][0]+box[1][0])/2+40;
     const t=G.append("text").attr("x",x+(right?14:-14)).attr("y",y+4+(c==="H8"?-10:c==="H11"?10:0)).attr("text-anchor",right?"start":"end")
-      .style("font",`700 ${W<=820?12:14}px var(--sans)`).attr("fill",C.ink).attr("paint-order","stroke").attr("stroke","#fff").attr("stroke-width",4).attr("stroke-linejoin","round").text(nm(c))});
+      .style("font",`700 ${W<=820?12:14}px var(--sans)`).attr("fill",C.ink).attr("paint-order","stroke").attr("stroke","#fff").attr("stroke-width",4).attr("stroke-linejoin","round").text(sh(c))});
 }
 function drawAnn(st,dur){
   const g=L.ann;g.selectAll("*").remove();if(!st.ann)return;const G=g.append("g").attr("opacity",0);G.transition().delay(dur*.6).duration(400).attr("opacity",1);
