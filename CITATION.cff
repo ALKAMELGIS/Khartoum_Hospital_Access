@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite them as below."
+title: "Planning hospital access for a city at war: robust, population-weighted location-allocation analysis of Khartoum Locality, Sudan (data, code and interactive map)"
+authors:
+  - family-names: Alkamel
+    given-names: Mohamed A.
+    email: Alkamelgis@gmail.com
+    affiliation: University of Khartoum
+  - family-names: Ganawa
+    given-names: Eltaib Saeed
+    affiliation: University of Khartoum
+date-released: 2026-12-19
+license: MIT
+keywords: [location-allocation, spatial accessibility, hospital closures, armed conflict, robust optimisation, Khartoum, Sudan]

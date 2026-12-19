@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital Access in Wartime Khartoum · Data and code</title>
+<meta name="description" content="Drive-time matrix, model results, risk registers, GIS layers and Python scripts for the Khartoum hospital access study.">
+<meta name="theme-color" content="#eceff1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/page.css">
+<script src="../assets/khs.js"></script><script>window.LANG=KH.lang()</script>
+</head>
+<body>
+<header><a class="brand" href="../" data-en="Hospital access in wartime Khartoum" data-ar="الوصول إلى المستشفيات في الخرطوم زمن الحرب"></a>
+<nav><a href="../story/" data-en="Story" data-ar="القصة"></a><a href="../web/" data-en="Map" data-ar="الخريطة"></a><a class="on" href="./" data-en="Data" data-ar="البيانات"></a><a href="../paper/" data-en="Paper" data-ar="الورقة"></a><button id="langb" type="button"></button></nav></header>
+<main class="wrap">
+<p class="kick" data-en="Open data · CC BY 4.0" data-ar="بيانات مفتوحة · CC BY 4.0"></p>
+<h1 data-en="Data and code" data-ar="البيانات والشيفرة"></h1>
+<p data-en="Everything needed to check or re-run the analysis. Drive times are in minutes from the ArcGIS Pro Network Analyst origin–destination cost matrix; population is the 2008 census." data-ar="كل ما يلزم لمراجعة التحليل أو إعادة تشغيله. أزمنة القيادة بالدقائق من مصفوفة تكلفة المنشأ–الوجهة في ArcGIS Pro Network Analyst، والسكان من تعداد 2008."></p>
+
+<h2 data-en="Workbook" data-ar="المصنف"></h2>
+<table><tr><th data-en="File" data-ar="الملف"></th><th data-en="Contents" data-ar="المحتوى"></th></tr>
+<tr><td><a href="Data_and_code.xlsx">Data_and_code.xlsx</a></td><td data-en="All tables and all analysis scripts in one editable workbook (24 sheets, README first)." data-ar="جميع الجداول وجميع نصوص التحليل في مصنف واحد قابل للتحرير (24 ورقة، تبدأ بورقة README)."></td></tr></table>
+
+<h2 data-en="Tables (CSV)" data-ar="الجداول (CSV)"></h2>
+<table id="csv"><tr><th data-en="File" data-ar="الملف"></th><th data-en="Contents" data-ar="المحتوى"></th></tr></table>
+
+<h2 data-en="GIS layers (GeoJSON, WGS 84)" data-ar="الطبقات الجغرافية (GeoJSON، WGS 84)"></h2>
+<table id="geo"><tr><th data-en="File" data-ar="الملف"></th><th data-en="Contents" data-ar="المحتوى"></th></tr></table>
+
+<h2 data-en="Code" data-ar="الشيفرة"></h2>
+<table id="code"><tr><th data-en="File" data-ar="الملف"></th><th data-en="Purpose" data-ar="الغرض"></th></tr></table>
+<h3 data-en="Run it" data-ar="التشغيل"></h3>
+<pre>pip install numpy pandas geopandas pulp matplotlib
+python scripts/analysis.py        # models for all scenarios, standards and p
+python scripts/analysis_gini.py   # efficiency–equity frontier
+python scripts/montecarlo.py      # 300 perturbed runs
+python scripts/risk_matrix.py     # facility and implementation risk
+python scripts/build_site_data.py # data/khartoum.json for this site</pre>
+<p class="note" data-en="Limits: population is from 2008 and does not reflect wartime displacement; drive times assume normal, uncongested roads; hospital status in April 2023 follows WHO and news reports." data-ar="حدود: السكان من 2008 ولا يعكسون نزوح الحرب؛ وأزمنة القيادة تفترض طرقًا عادية غير مزدحمة؛ وحالة المستشفيات في أبريل 2023 مأخوذة من تقارير منظمة الصحة العالمية والأخبار."></p>
+</main>
+<script>
+const AR=LANG==="ar",T=(e,a)=>AR?a:e;
+const rows=(id,base,list)=>document.getElementById(id).insertAdjacentHTML("beforeend",list.map(([f,e,a])=>`<tr><td><a href="${base}${f}">${f}</a></td><td>${T(e,a)}</td></tr>`).join(""));
+rows("csv","csv/",[["od_matrix_minutes.csv","Drive time, 332 neighbourhoods × 39 facilities (H1–H11 hospitals, C1–C28 candidates)","زمن القيادة، 332 حيًّا × 39 منشأة (المستشفيات H1–H11 والمرشحون C1–C28)"],
+ ["facility_codes.csv","Facility codes, names and type","رموز المنشآت وأسماؤها ونوعها"],["demand_baseline_times.csv","Population and nearest-hospital time per neighbourhood, by scenario","السكان وزمن أقرب مستشفى لكل حي حسب السيناريو"],
+ ["results_all.csv","Every model run: scenario, model, standard, p, sites, mean, max, Gini, coverage","كل تشغيل للنماذج: السيناريو والنموذج والمعيار وp والمواقع والمتوسط والأقصى وجيني والتغطية"],
+ ["robust_mclp.csv","Max–min robust MCLP plans and regret","خطط التغطية القصوى المتينة والندم"],["selections_long.csv","Site selections in long format","اختيارات المواقع بصيغة طويلة"],
+ ["pareto_enum.csv","All three-site plans with efficiency and equity","جميع خطط المواقع الثلاثة مع الكفاءة والعدالة"],["pareto_front_p3.csv","Pareto front of three-site plans","جبهة باريتو لخطط المواقع الثلاثة"],
+ ["montecarlo_selection.csv","Share of 300 Monte Carlo runs selecting each candidate","نسبة اختيار كل مرشح في 300 تشغيل مونت كارلو"],["knockout_impact.csv","Single-facility knockout: residents losing 5-minute access","اختبار إزالة منشأة واحدة: السكان الذين يفقدون الوصول خلال 5 دقائق"],
+ ["risk_register_facilities.csv","Facility risk register (likelihood × impact)","سجل مخاطر المنشآت (الاحتمال × الأثر)"],["risk_register_implementation.csv","Implementation risk register with evidence and mitigation","سجل مخاطر التنفيذ مع الأدلة والتخفيف"]]);
+rows("geo","geojson/",[["Access_Demand.geojson","332 neighbourhoods with times by scenario and robust-plan allocation","332 حيًّا مع الأزمنة حسب السيناريو وتخصيص الخطة المتينة"],["Facilities_Analysis.geojson","39 facilities with status, selection counts, Monte Carlo share and risk","39 منشأة مع الحالة وعدد مرات الاختيار ونسبة مونت كارلو والخطر"],
+ ["Hex_War_Penalty.geojson","1 km² hexagons with population-weighted extra minutes","سداسيات 1 كم² مع الدقائق الإضافية المرجّحة بالسكان"],["Alloc_S1b_Robust.geojson","Allocation lines, wartime + robust plan","خطوط التخصيص، الحرب + الخطة المتينة"]]);
+rows("code","../scripts/",[["analysis.py","Exact p-median, MCLP, LSCP and p-centre (PuLP/CBC) for all scenarios","حل دقيق للوسيط-p والتغطية القصوى وتغطية المجموعة والمركز-p لجميع السيناريوهات"],["analysis_gini.py","Gini and Lorenz, efficiency–equity enumeration","جيني ولورنز، وتعداد الكفاءة–العدالة"],
+ ["montecarlo.py","Monte Carlo robustness test","اختبار المتانة بمونت كارلو"],["risk_matrix.py","Facility risk matrix","مصفوفة مخاطر المنشآت"],["risk_extra.py","Implementation risk register and map","سجل مخاطر التنفيذ وخريطته"],["build_site_data.py","Builds data/khartoum.json for the story and the map","يبني data/khartoum.json للقصة والخريطة"]]);
+document.querySelectorAll("[data-en]").forEach(e=>e.textContent=AR?e.dataset.ar:e.dataset.en);
+document.querySelectorAll("nav a,header .brand").forEach(a=>{if(AR)a.href+=(a.href.includes("?")?"&":"?")+"lang=ar"});
+const b=document.getElementById("langb");b.textContent=AR?"English":"عربي";b.onclick=()=>KH.switchLang(LANG);
+</script>
+</body>
+</html>

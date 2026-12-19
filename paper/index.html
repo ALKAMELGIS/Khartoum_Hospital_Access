@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital Access in Wartime Khartoum · Paper</title>
+<meta name="description" content="Abstract, key figures and citation for the study of hospital access in wartime Khartoum Locality.">
+<meta name="theme-color" content="#eceff1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/page.css">
+<script src="../assets/khs.js"></script><script>window.LANG=KH.lang()</script>
+</head>
+<body>
+<header><a class="brand" href="../" data-en="Hospital access in wartime Khartoum" data-ar="الوصول إلى المستشفيات في الخرطوم زمن الحرب"></a>
+<nav><a href="../story/" data-en="Story" data-ar="القصة"></a><a href="../web/" data-en="Map" data-ar="الخريطة"></a><a href="../data/" data-en="Data" data-ar="البيانات"></a><a class="on" href="./" data-en="Paper" data-ar="الورقة"></a><button id="langb" type="button"></button></nav></header>
+<main class="wrap">
+<p class="kick" data-en="Research paper · under peer review" data-ar="ورقة بحثية · قيد التحكيم"></p>
+<h1 lang="en" dir="ltr" style="text-align:start">Planning hospital access for a city at war: robust, population-weighted location-allocation analysis of Khartoum Locality, Sudan</h1>
+<p class="by" dir="ltr" lang="en">Mohamed A. Alkamel<sup>1*</sup>, Eltaib Saeed Ganawa<sup>2</sup><br><small>1 GIS Specialist, University of Khartoum · 2 Department of GIS and Remote Sensing, University of Khartoum · *Alkamelgis@gmail.com</small></p>
+
+<section class="abs" lang="en" dir="ltr">
+<h2>Abstract</h2>
+<p><b>Background.</b> Armed conflict in Khartoum, Sudan, closed several public hospitals in April 2023, yet location-allocation studies of Sudanese cities assume a stable facility network. We assessed how the closures changed geographic access to hospital care and which new sites would restore access robustly and fairly.</p>
+<p><b>Methods.</b> Road-network drive times between 332 census neighbourhoods and 39 facility sites (11 public hospitals, 28 candidates) were computed in ArcGIS Pro Network Analyst and weighted by 2008 census population. We solved the p-median, maximal covering (MCLP), location set covering and p-centre problems exactly for one to eight new sites, three service standards (5, 10, 15 min) and three scenarios (pre-war, four and five hospitals closed). A max–min robust MCLP, an exhaustive efficiency–equity analysis (Gini), facility and implementation risk matrices, and 300 Monte Carlo runs with perturbed travel times and demand complemented the models.</p>
+<p><b>Results.</b> Before the war, 57.5% of residents lived within 5 min of a public hospital (population-weighted mean 4.9 min); after the closures this fell to 35.2% (mean 6.2 min; maximum 21.0 min). No three-site plan restored pre-war 5-min coverage, whereas a robust four-site plan reached 59.4% with at most 1.7 percentage points of regret across scenarios. Dar Al-Fouad and Best Care hospitals were selected in more than 90% of Monte Carlo runs; the third and fourth sites were less stable. Equity-optimal plans cost only 0.10 min of mean travel time. Bashayir Teaching Hospital was the most critical single facility (123,094 residents without a 5-min alternative).</p>
+<p><b>Conclusions.</b> Scenario-robust, population-weighted location-allocation combined with risk assessment identifies a short list of sites that remains valid under wartime closures and data uncertainty, and highlights which facilities need protection. The approach is transferable to other cities affected by conflict.</p>
+<p style="color:var(--ink2);font-size:15px"><b>Keywords:</b> location-allocation; spatial accessibility; hospital closures; armed conflict; robust optimisation; equity; risk assessment; network analysis; Khartoum; Sudan</p>
+</section>
+
+<section lang="ar" dir="rtl" id="arsum" style="font-family:'IBM Plex Sans Arabic',sans-serif">
+<h2 style="font-family:'Noto Naskh Arabic',serif">ملخص بالعربية</h2>
+<p>أغلق النزاع المسلح في الخرطوم عددًا من المستشفيات الحكومية في أبريل 2023. حسبنا أزمنة القيادة على شبكة الطرق بين 332 حيًّا و39 موقعًا (11 مستشفى حكوميًا و28 موقعًا مرشحًا) باستخدام ArcGIS Pro Network Analyst، ورجّحناها بسكان تعداد 2008، ثم حللنا نماذج الوسيط-p والتغطية القصوى وتغطية المجموعة والمركز-p حلًا دقيقًا لثلاثة سيناريوهات وثلاثة معايير زمنية، مع نموذج متين وتحليل للعدالة ومصفوفات مخاطر و300 محاكاة مونت كارلو.</p>
+<p>قبل الحرب كان 57.5% من السكان على بُعد 5 دقائق من مستشفى حكومي، وانخفضت النسبة بعد الإغلاقات إلى 35.2%. لم تكفِ أي خطة من ثلاثة مواقع لاستعادة مستوى ما قبل الحرب، بينما بلغت خطة متينة من أربعة مواقع 59.4%. اختير مستشفيا دار الفؤاد وبست كير في أكثر من 90% من المحاكاة، وكان مستشفى بشائر التعليمي أكثر المنشآت حرجًا إذ يعتمد عليه وحده 123,094 نسمة.</p>
+</section>
+
+<h2 data-en="Key figures" data-ar="أشكال رئيسية"></h2>
+<figure><img src="Map1_access_before_after.jpg" alt="Two maps of drive time to the nearest public hospital in Khartoum Locality, before the war and after the April 2023 closures" loading="lazy"><figcaption data-en="Drive time to the nearest public hospital before the war and after the April 2023 closures." data-ar="زمن القيادة إلى أقرب مستشفى حكومي قبل الحرب وبعد إغلاقات أبريل 2023."></figcaption></figure>
+<figure><img src="Map2_hexagon_penalty.jpg" alt="Hexagon map of extra drive minutes caused by the closures, highest in the central belt" loading="lazy"><figcaption data-en="Extra drive minutes caused by the closures, population-weighted hexagons." data-ar="الدقائق الإضافية للقيادة بسبب الإغلاقات، سداسيات مرجّحة بالسكان."></figcaption></figure>
+
+<h2 data-en="How to cite" data-ar="طريقة الاستشهاد"></h2>
+<pre>Alkamel MA, Ganawa ES. Planning hospital access for a city at war: robust,
+population-weighted location-allocation analysis of Khartoum Locality, Sudan.
+Manuscript under peer review; 2026.</pre>
+<p class="note" data-en="The full text will be linked here when the article or its preprint is published. Until then, the abstract, figures, data and code on this site are available for review." data-ar="سيُضاف رابط النص الكامل هنا عند نشر المقال أو نسخته الأولية. وحتى ذلك الحين، الملخص والأشكال والبيانات والشيفرة في هذا الموقع متاحة للمراجعة."></p>
+</main>
+<script>
+const AR=LANG==="ar";document.querySelectorAll("[data-en]").forEach(e=>e.textContent=AR?e.dataset.ar:e.dataset.en);
+document.querySelectorAll("nav a,header .brand").forEach(a=>{if(AR)a.href+=(a.href.includes("?")?"&":"?")+"lang=ar"});
+const b=document.getElementById("langb");b.textContent=AR?"English":"عربي";b.onclick=()=>KH.switchLang(LANG);
+if(AR){const s=document.getElementById("arsum");s.parentNode.insertBefore(s,document.querySelector(".abs"))}
+</script>
+</body>
+</html>

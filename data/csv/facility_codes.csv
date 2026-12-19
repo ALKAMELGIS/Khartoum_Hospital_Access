@@ -1,0 +1,40 @@
+key,fname,code,type
+Hospital_goverment_1,Ribat University Hospital,H1,existing
+Hospital_goverment_2,Ibrahim Malik Teaching Hospital,H2,existing
+Hospital_goverment_3,Sudan Heart Center,H3,existing
+Hospital_goverment_4,Turkish Hospital,H4,existing
+Hospital_goverment_5,Mecca Ophthalmology Hospital,H5,existing
+Hospital_goverment_6,Soba University Hospital,H6,existing
+Hospital_goverment_7,Bashayir Teaching Hospital,H7,existing
+Hospital_goverment_8,Ibn Sina Hospital,H8,existing
+Hospital_goverment_9,Alakadimiy charity hospital,H9,existing
+Hospital_goverment_10,Saad Abou El Ela Hospital,H10,existing
+Hospital_goverment_11,KHARTOUM HOSPITAL,H11,existing
+Health_Clinic_1,Mherh Hospital,C1,candidate
+Health_Clinic_2,Jarash International Specialized Hospital,C2,candidate
+Health_Clinic_3,Mecca Hospital,C3,candidate
+Health_Clinic_4,yasbshtion Hospital Specializtion,C4,candidate
+Health_Clinic_5,El-Sheikh Hospital,C5,candidate
+Health_Clinic_6,Dar Al-Fouad Hospital,C6,candidate
+Health_Clinic_7,Samir health center,C7,candidate
+Health_Clinic_8,khsrtoum besast care center,C8,candidate
+Health_Clinic_9,Doctors Hospital,C9,candidate
+Health_Clinic_10,Best Care Hospital,C10,candidate
+Health_Clinic_11,City of Medical Teacher,C11,candidate
+Health_Clinic_12,Khartoum University Medical Centre,C12,candidate
+Health_Clinic_13,Neilen Medical Diagnostic Center,C13,candidate
+Health_Clinic_14,Al - Sejana Health Center,C14,candidate
+Health_Clinic_15,Health center Hamdana Allah,C15,candidate
+Health_Clinic_16,Health Center District rescue Reference,C16,candidate
+Health_Clinic_17,Hope clinic,C17,candidate
+Health_Clinic_18,Al - Kalakala Health Center,C18,candidate
+Health_Clinic_19,Health center of the castle,C19,candidate
+Health_Clinic_20,Unnamed candidate C20,C20,candidate
+Health_Clinic_21,Unnamed candidate C21,C21,candidate
+Health_Clinic_22,Unnamed candidate C22,C22,candidate
+Health_Clinic_23,Unnamed candidate C23,C23,candidate
+Health_Clinic_24,Unnamed candidate C24,C24,candidate
+Health_Clinic_25,Unnamed candidate C25,C25,candidate
+Health_Clinic_26,Unnamed candidate C26,C26,candidate
+Health_Clinic_27,Unnamed candidate C27,C27,candidate
+Health_Clinic_28,Royal Care Hospital,C28,candidate

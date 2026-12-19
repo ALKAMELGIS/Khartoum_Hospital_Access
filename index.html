@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hospital Access in Wartime Khartoum</title>
+<meta name="description" content="Robust, population-weighted location-allocation analysis of hospital access in Khartoum Locality, Sudan, before and during the 2023 war: a story, an interactive map, the data and the code.">
+<meta name="theme-color" content="#eceff1">
+<meta name="author" content="Mohamed A. Alkamel; Eltaib S. Ganawa">
+<meta property="og:title" content="Hospital access in wartime Khartoum">
+<meta property="og:description" content="Five-minute access to public hospitals fell from 57% to 35% after the April 2023 closures. A robust four-site plan wins it back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="assets/khs.js"></script>
+<script>window.LANG=KH.lang()</script>
+<style>
+:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#f42f95;--t5:#a6e8cf;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
+html[lang=ar]{--serif:"Noto Naskh Arabic","Source Serif 4",serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+header .brand{font:700 16px var(--sans);text-decoration:none}
+header nav{display:flex;gap:22px;font:600 15px var(--sans)}
+header nav a{color:var(--ink2);text-decoration:none}header nav a:hover{color:var(--ink)}
+header nav button{border:0;background:none;font:600 15px var(--sans);color:var(--ink2);cursor:pointer;padding:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:28px 0 36px}
+.kick{font:600 14px var(--sans);color:var(--ink2);display:flex;gap:8px;align-items:center;margin:0 0 12px}.kick i{width:10px;height:10px;background:var(--war);display:inline-block}
+h1{font:700 clamp(34px,4.2vw,56px)/1.06 var(--serif);letter-spacing:-.018em;margin:0;text-wrap:balance}
+html[lang=ar] h1{letter-spacing:0;line-height:1.3}
+.dek{font-size:19px;color:#26323d;margin:18px 0 0;max-width:560px}
+.by{font-size:15px;color:var(--ink2);margin:16px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btns a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/1 var(--sans);padding:15px 20px;background:#fff;border:1px solid var(--line)}
+.btns a.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
+#mini{width:100%;height:min(560px,62vh);display:block;direction:ltr}
+.mtog{display:flex;gap:0;border:1px solid var(--ink);width:max-content;margin:0 auto}
+.mtog button{border:0;background:none;padding:7px 14px;font:600 14px var(--sans);cursor:pointer;color:var(--ink)}
+.mtog button.on{background:var(--ink);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 48px}
+.nums div{padding:22px 20px 22px 0}
+.nums div+div{padding-inline-start:20px;border-inline-start:1px solid var(--line)}
+.nums b{display:block;font:700 44px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;padding-bottom:8px;margin-bottom:8px;border-bottom:4px solid}
+.nums span{font-size:15px;color:var(--ink2)}
+h2{font:700 28px/1.15 var(--serif);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:56px}
+.card{background:#fff;border:1px solid var(--line);padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(22,33,43,.08)}
+.card h3{font:700 21px/1.2 var(--serif);margin:0}
+.card p{margin:0;font-size:15px;color:var(--ink2)}
+.card .go{margin-top:auto;font:600 15px var(--sans);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:56px;counter-reset:s}
+.steps div{border-top:3px solid var(--ink);padding-top:12px;font-size:15px;color:var(--ink2)}
+.steps b{display:block;font:700 18px var(--serif);color:var(--ink);margin-bottom:4px}
+.steps b::before{counter-increment:s;content:counter(s) " · ";color:var(--ink3)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--ink2);display:grid;grid-template-columns:2fr 1fr;gap:24px}
+footer code{font-size:13px;background:#fff;padding:2px 5px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-inline-start:0;padding-inline-start:0}.cards,.steps{grid-template-columns:1fr 1fr}footer{grid-template-columns:1fr}}
+@media (max-width:560px){.wrap{padding:0 16px}header nav{gap:12px;font-size:14px}header nav a.h{display:none}.cards,.steps{grid-template-columns:1fr}.nums b{font-size:34px}#mini{height:420px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./" id="brand"></a><nav><a class="h" href="story/" id="nStory"></a><a class="h" href="web/" id="nMap"></a><a class="h" href="data/" id="nData"></a><a class="h" href="paper/" id="nPaper"></a><button id="langb" type="button"></button></nav></header>
+<section class="hero">
+  <div>
+    <p class="kick"><i></i><span id="kick"></span></p>
+    <h1 id="h1"></h1>
+    <p class="dek" id="dek"></p>
+    <p class="by" id="by"></p>
+    <div class="btns"><a class="p" href="story/" id="bStory"></a><a href="web/" id="bMap"></a></div>
+  </div>
+  <div><svg id="mini" role="img" aria-label="Map of Khartoum Locality"></svg><div class="mtog" id="mtog"></div></div>
+</section>
+<section class="nums" id="nums"></section>
+<h2 id="hExp"></h2>
+<section class="cards" id="cards"></section>
+<h2 id="hMeth"></h2>
+<section class="steps" id="steps"></section>
+<footer><div id="cite"></div><div id="lic"></div></footer>
+</div>
+<script>
+const AR=LANG==="ar",T=(e,a)=>AR?a:e,C=KH.C,q=s=>document.querySelector(s),L=AR?"?lang=ar":"";
+q("#langb").textContent=AR?"English":"عربي";q("#langb").onclick=()=>KH.switchLang(LANG);
+q("#brand").textContent=T("Hospital access in wartime Khartoum","الوصول إلى المستشفيات في الخرطوم زمن الحرب");
+[["#nStory","Story","القصة","story/"],["#nMap","Map","الخريطة","web/"],["#nData","Data","البيانات","data/"],["#nPaper","Paper","الورقة","paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+L});
+q("#kick").textContent=T("Khartoum Locality, Sudan · April 2023","محلية الخرطوم، السودان · أبريل 2023");
+q("#h1").textContent=T("Planning hospital access for a city at war","تخطيط الوصول إلى المستشفيات في مدينة تعيش الحرب");
+q("#dek").innerHTML=T("When fighting closed five of Khartoum's eleven public hospitals, the share of residents within five minutes' drive of one fell from <b>57%</b> to <b>35%</b>. A robust, population-weighted location-allocation analysis finds four sites that win the lost access back.",
+  "حين أغلق القتال خمسة من أحد عشر مستشفى حكوميًا في الخرطوم، تراجعت نسبة السكان على بُعد خمس دقائق بالسيارة من مستشفى من <b>57%</b> إلى <b>35%</b>. ويحدد تحليل متين للتوزيع المكاني مرجّح بالسكان أربعة مواقع تستعيد الوصول المفقود.");
+q("#by").textContent=T("Mohamed A. Alkamel and Eltaib S. Ganawa · University of Khartoum","محمد أ. الكامل والطيب سعيد قناوة · جامعة الخرطوم");
+q("#bStory").innerHTML=T("Read the story","اقرأ القصة")+' <span class="arr">→</span>';q("#bStory").href="story/"+L;
+q("#bMap").textContent=T("Explore the map","استكشف الخريطة");q("#bMap").href="web/"+L;
+q("#nums").innerHTML=[["57.5%",C.t15,"of residents within 5 min of a public hospital before the war","من السكان على بُعد 5 دقائق من مستشفى حكومي قبل الحرب"],
+ ["35.2%",C.war,"after five hospitals closed or were disrupted in April 2023","بعد إغلاق خمسة مستشفيات أو تعطلها في أبريل 2023"],
+ ["59.4%",C.rec,"with a robust plan of four new sites, above the pre-war level","مع خطة متينة من أربعة مواقع جديدة، فوق مستوى ما قبل الحرب"],
+ ["123,094",C.ink,"residents who depend on Bashayir Teaching Hospital alone","نسمة يعتمدون على مستشفى بشائر التعليمي وحده"]].map(([b,c,e,a])=>`<div><b style="border-color:${c}">${b}</b><span>${T(e,a)}</span></div>`).join("");
+q("#hExp").textContent=T("Explore","استكشف");
+q("#cards").innerHTML=[["story/","The story","القصة","Fourteen steps from the pre-war network to the closures, the models and a plan that holds.","أربع عشرة خطوة من شبكة ما قبل الحرب إلى الإغلاقات والنماذج وخطة تصمد.","Read","اقرأ"],
+ ["web/","The map","الخريطة","Switch scenarios and time standards, add or remove sites and watch coverage change live.","بدّل السيناريوهات ومعايير الزمن، وأضف المواقع أو احذفها وشاهد التغطية تتغير مباشرة.","Open","افتح"],
+ ["data/","Data and code","البيانات والشيفرة","The 332 × 39 drive-time matrix, model results, risk registers and the Python scripts.","مصفوفة أزمنة القيادة 332 × 39، ونتائج النماذج، وسجلات المخاطر، وشيفرة بايثون.","Download","حمّل"],
+ ["paper/","The paper","الورقة","Abstract, methods summary and how to cite the study.","الملخص، وموجز المنهجية، وطريقة الاستشهاد بالدراسة.","Read","اقرأ"]]
+ .map(([h,e,a,de,da,ge,ga])=>`<a class="card" href="${h+L}"><h3>${T(e,a)}</h3><p>${T(de,da)}</p><span class="go">${T(ge,ga)} <span class="arr">→</span></span></a>`).join("");
+q("#hMeth").textContent=T("How it was done","كيف أُنجز");
+q("#steps").innerHTML=[["Network","الشبكة","Drive times on the Khartoum road network from 332 census neighbourhoods to 39 sites, ArcGIS Pro Network Analyst.","أزمنة القيادة على شبكة طرق الخرطوم من 332 حيًّا إلى 39 موقعًا، ArcGIS Pro Network Analyst."],
+ ["Scenarios","السيناريوهات","Pre-war, four hospitals closed, and five closed or disrupted, weighted by 2008 census population.","ما قبل الحرب، وإغلاق أربعة مستشفيات، وإغلاق خمسة أو تعطلها، مرجّحة بسكان تعداد 2008."],
+ ["Models","النماذج","p-median, maximal covering, set covering and p-centre solved exactly, plus a max–min robust model.","الوسيط-p والتغطية القصوى وتغطية المجموعة والمركز-p بحل دقيق، مع نموذج متين أقصى–أدنى."],
+ ["Robustness","المتانة","Gini efficiency–equity frontier, 300 Monte Carlo runs, single-facility knockout and risk matrices.","جبهة الكفاءة–العدالة بمعامل جيني، و300 تشغيل مونت كارلو، واختبار إزالة المنشآت، ومصفوفات المخاطر."]]
+ .map(([e,a,de,da])=>`<div><b>${T(e,a)}</b>${T(de,da)}</div>`).join("");
+q("#cite").innerHTML=T("<b>Cite</b><br>Alkamel MA, Ganawa ES. Planning hospital access for a city at war: robust, population-weighted location-allocation analysis of Khartoum Locality, Sudan. Manuscript under peer review, 2026.",
+  "<b>الاستشهاد</b><br>Alkamel MA, Ganawa ES. Planning hospital access for a city at war: robust, population-weighted location-allocation analysis of Khartoum Locality, Sudan. مخطوطة قيد التحكيم، 2026.");
+q("#lic").innerHTML=T("Data CC BY 4.0 · code MIT<br>Population: 2008 census. Drive times assume normal road conditions.","البيانات CC BY 4.0 · الشيفرة MIT<br>السكان: تعداد 2008. أزمنة القيادة تفترض ظروف طرق عادية.");
+// mini map
+const MODES=[["S0","Pre-war","قبل الحرب"],["S1b","Wartime","الحرب"],["plan","Robust plan","الخطة المتينة"]];let mode="S1b",D,proj,dots,fac;
+q("#mtog").innerHTML=MODES.map(([v,e,a])=>`<button type="button" data-v="${v}">${T(e,a)}</button>`).join("");
+q("#mtog").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.v;auto&&clearInterval(auto);auto=null;paint()});
+let auto=null;
+function paint(){q("#mtog").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===mode));
+  const S=KH.solve(D,KH.openSet(D,mode==="plan"?"S1b":mode,mode==="plan"?D.robust:[]));
+  dots.transition().duration(600).attr("fill",i=>KH.tcol(S.t[i]));
+  fac.selectAll("*").remove();
+  D.fac.forEach(f=>{const [x,y]=proj(f.xy);if(f.h)KH.hospital(fac,x,y,{closed:mode!=="S0"&&D.closed.S1b.includes(f.code),size:13});else if(mode==="plan"&&D.robust.includes(f.code))KH.star(fac,x,y,{rec:1,area:260})})}
+KH.load("").then(d=>{D=d;const svg=d3.select("#mini");const r=svg.node().getBoundingClientRect();
+  proj=d3.geoMercator().fitExtent([[10,10],[r.width-10,r.height-10]],{type:"Feature",geometry:D.loc});const path=d3.geoPath(proj);
+  const gl=KH.glow(svg,"g1");svg.append("path").datum(D.loc).attr("d",path).attr("fill","#1d2a2a").attr("opacity",.16).attr("filter",gl);
+  svg.append("path").datum(D.loc).attr("d",path).attr("fill","#fff").attr("stroke","#7c8784").attr("stroke-width",.8);
+  const rs=d3.scaleSqrt().domain([0,30000]).range([0,8]);
+  dots=svg.append("g").selectAll("circle").data(d3.range(D.n).sort((a,b)=>D.dem.pop[b]-D.dem.pop[a])).join("circle").attr("cx",i=>proj(D.dem.xy[i])[0]).attr("cy",i=>proj(D.dem.xy[i])[1]).attr("r",i=>Math.max(1.6,rs(D.dem.pop[i]))).attr("stroke","#fff").attr("stroke-width",.5).attr("fill","#ccc");
+  fac=svg.append("g");paint();let k=1;auto=setInterval(()=>{mode=MODES[k++%3][0];paint()},3200);window.READY=1});
+</script>
+</body>
+</html>

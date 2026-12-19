@@ -1,0 +1,8 @@
+{
+ "S1_war_core": {"closed_required": ["KHARTOUM HOSPITAL", "Ibn Sina Hospital", "Turkish Hospital", "Bashayir Teaching Hospital"],
+   "sources": ["OCHA/Insecurity Insight, Attacks on health care in Sudan 15-19 April 2023, https://reliefweb.int/report/sudan/attacks-health-care-sudan-15-19-april-2023",
+               "Sudan Tribune, 18 Apr 2023, Doctors Syndicate Steering Committee, https://sudantribune.com/?p=273114"]},
+ "S1b_war_extended": {"closed_required": ["KHARTOUM HOSPITAL", "Ibn Sina Hospital", "Turkish Hospital", "Bashayir Teaching Hospital", "Ibrahim Malik Teaching Hospital"],
+   "closed_candidates": ["Royal Care Hospital"],
+   "note": "Ibrahim Malik: generator fuel interruption; Royal Care: reported likely to close (Sudan Tribune 18 Apr 2023)"}
+}

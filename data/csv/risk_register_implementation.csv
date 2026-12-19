@@ -1,0 +1,9 @@
+id,risk,phase,L,I,evidence,mitigation,score,band
+R1,Attacks on health care and insecurity at new sites,Security,5,5,"WHO verified 50 attacks by mid-July 2023 and more than 100 later [53, 54]",Prioritise sites away from front lines; humanitarian notification; flexible mobile clinics,25,High
+R2,Health-worker displacement and staff shortages,Operations,4,5,"67% (60 of 89) hospitals in conflict-affected states not functional, mid-2023 [53]",Staff incentives; task-sharing; pair new sites with surviving hospitals,20,High
+R3,Electricity and fuel shortages,Operations,4,4,Ibrahim Malik Teaching Hospital lost generator fuel in April 2023 [47],Solar-hybrid power; fuel reserves at the four robust sites,16,High
+R4,Medical supply and pharmaceutical chain disruption,Operations,4,4,Supply interruptions reported in WHO situation reports [53],Pre-positioned stocks; shared warehouse for the robust plan,16,High
+R5,Population displacement makes 2008 demand outdated,Data & model,5,3,Large-scale displacement out of Khartoum since April 2023 (Section 6.2),Re-run models with current gridded population and displacement data,15,Med–High
+R6,Road closures and checkpoints lengthen real travel times,Security,4,3,"Network assumes normal, uncongested roads (Section 6.2)",Add barriers to the network; favour sites reachable on several routes,12,Med–High
+R7,Funding shortfall for opening or upgrading sites,Operations,3,4,Plan requires 4 new sites to restore pre-war 5-min access (Section 5.5),Stage investment: Best Care and Dar Al-Fouad first,12,Med–High
+R8,"Uncertain candidate list (9 unnamed sites, none in the south)",Data & model,3,2,Candidate inventory (Section 4.1),Field-verify candidates; add southern candidate sites,6,Low–Med

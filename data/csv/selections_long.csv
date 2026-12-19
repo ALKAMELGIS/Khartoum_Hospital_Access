@@ -1,0 +1,541 @@
+scenario,model,cutoff,p,site
+S0 pre-war,MCLP,5.0,1,C10
+S0 pre-war,MCLP,10.0,1,C10
+S0 pre-war,MCLP,15.0,1,C2
+S0 pre-war,PMED,,1,C10
+S0 pre-war,PCENTER,,1,C17
+S0 pre-war,MCLP,5.0,2,C2
+S0 pre-war,MCLP,5.0,2,C10
+S0 pre-war,MCLP,10.0,2,C10
+S0 pre-war,MCLP,10.0,2,C17
+S0 pre-war,MCLP,15.0,2,C9
+S0 pre-war,MCLP,15.0,2,C20
+S0 pre-war,PMED,,2,C2
+S0 pre-war,PMED,,2,C10
+S0 pre-war,PCENTER,,2,C10
+S0 pre-war,PCENTER,,2,C17
+S0 pre-war,MCLP,5.0,3,C2
+S0 pre-war,MCLP,5.0,3,C6
+S0 pre-war,MCLP,5.0,3,C10
+S0 pre-war,MCLP,10.0,3,C1
+S0 pre-war,MCLP,10.0,3,C10
+S0 pre-war,MCLP,10.0,3,C17
+S0 pre-war,MCLP,15.0,3,C8
+S0 pre-war,MCLP,15.0,3,C9
+S0 pre-war,MCLP,15.0,3,C20
+S0 pre-war,PMED,,3,C2
+S0 pre-war,PMED,,3,C6
+S0 pre-war,PMED,,3,C10
+S0 pre-war,PCENTER,,3,C6
+S0 pre-war,PCENTER,,3,C10
+S0 pre-war,PCENTER,,3,C17
+S0 pre-war,MCLP,5.0,4,C2
+S0 pre-war,MCLP,5.0,4,C6
+S0 pre-war,MCLP,5.0,4,C10
+S0 pre-war,MCLP,5.0,4,C15
+S0 pre-war,MCLP,10.0,4,C10
+S0 pre-war,MCLP,10.0,4,C15
+S0 pre-war,MCLP,10.0,4,C16
+S0 pre-war,MCLP,10.0,4,C17
+S0 pre-war,MCLP,15.0,4,C14
+S0 pre-war,MCLP,15.0,4,C26
+S0 pre-war,MCLP,15.0,4,C27
+S0 pre-war,MCLP,15.0,4,C28
+S0 pre-war,PMED,,4,C2
+S0 pre-war,PMED,,4,C6
+S0 pre-war,PMED,,4,C10
+S0 pre-war,PMED,,4,C17
+S0 pre-war,PCENTER,,4,C6
+S0 pre-war,PCENTER,,4,C8
+S0 pre-war,PCENTER,,4,C17
+S0 pre-war,PCENTER,,4,C18
+S0 pre-war,MCLP,5.0,5,C2
+S0 pre-war,MCLP,5.0,5,C6
+S0 pre-war,MCLP,5.0,5,C10
+S0 pre-war,MCLP,5.0,5,C15
+S0 pre-war,MCLP,5.0,5,C17
+S0 pre-war,MCLP,10.0,5,C10
+S0 pre-war,MCLP,10.0,5,C13
+S0 pre-war,MCLP,10.0,5,C15
+S0 pre-war,MCLP,10.0,5,C16
+S0 pre-war,MCLP,10.0,5,C17
+S0 pre-war,MCLP,15.0,5,C14
+S0 pre-war,MCLP,15.0,5,C25
+S0 pre-war,MCLP,15.0,5,C26
+S0 pre-war,MCLP,15.0,5,C27
+S0 pre-war,MCLP,15.0,5,C28
+S0 pre-war,PMED,,5,C2
+S0 pre-war,PMED,,5,C6
+S0 pre-war,PMED,,5,C10
+S0 pre-war,PMED,,5,C17
+S0 pre-war,PMED,,5,C22
+S0 pre-war,PCENTER,,5,C4
+S0 pre-war,PCENTER,,5,C10
+S0 pre-war,PCENTER,,5,C15
+S0 pre-war,PCENTER,,5,C17
+S0 pre-war,PCENTER,,5,C18
+S0 pre-war,MCLP,5.0,6,C2
+S0 pre-war,MCLP,5.0,6,C6
+S0 pre-war,MCLP,5.0,6,C10
+S0 pre-war,MCLP,5.0,6,C15
+S0 pre-war,MCLP,5.0,6,C16
+S0 pre-war,MCLP,5.0,6,C17
+S0 pre-war,MCLP,10.0,6,C10
+S0 pre-war,MCLP,10.0,6,C12
+S0 pre-war,MCLP,10.0,6,C13
+S0 pre-war,MCLP,10.0,6,C15
+S0 pre-war,MCLP,10.0,6,C16
+S0 pre-war,MCLP,10.0,6,C17
+S0 pre-war,MCLP,15.0,6,C14
+S0 pre-war,MCLP,15.0,6,C23
+S0 pre-war,MCLP,15.0,6,C25
+S0 pre-war,MCLP,15.0,6,C26
+S0 pre-war,MCLP,15.0,6,C27
+S0 pre-war,MCLP,15.0,6,C28
+S0 pre-war,PMED,,6,C2
+S0 pre-war,PMED,,6,C6
+S0 pre-war,PMED,,6,C10
+S0 pre-war,PMED,,6,C15
+S0 pre-war,PMED,,6,C17
+S0 pre-war,PMED,,6,C22
+S0 pre-war,PCENTER,,6,C1
+S0 pre-war,PCENTER,,6,C7
+S0 pre-war,PCENTER,,6,C10
+S0 pre-war,PCENTER,,6,C16
+S0 pre-war,PCENTER,,6,C17
+S0 pre-war,PCENTER,,6,C18
+S0 pre-war,MCLP,5.0,7,C2
+S0 pre-war,MCLP,5.0,7,C6
+S0 pre-war,MCLP,5.0,7,C10
+S0 pre-war,MCLP,5.0,7,C15
+S0 pre-war,MCLP,5.0,7,C16
+S0 pre-war,MCLP,5.0,7,C17
+S0 pre-war,MCLP,5.0,7,C26
+S0 pre-war,MCLP,10.0,7,C6
+S0 pre-war,MCLP,10.0,7,C8
+S0 pre-war,MCLP,10.0,7,C10
+S0 pre-war,MCLP,10.0,7,C14
+S0 pre-war,MCLP,10.0,7,C17
+S0 pre-war,MCLP,10.0,7,C22
+S0 pre-war,MCLP,10.0,7,C26
+S0 pre-war,MCLP,15.0,7,C14
+S0 pre-war,MCLP,15.0,7,C22
+S0 pre-war,MCLP,15.0,7,C23
+S0 pre-war,MCLP,15.0,7,C25
+S0 pre-war,MCLP,15.0,7,C26
+S0 pre-war,MCLP,15.0,7,C27
+S0 pre-war,MCLP,15.0,7,C28
+S0 pre-war,PMED,,7,C2
+S0 pre-war,PMED,,7,C6
+S0 pre-war,PMED,,7,C10
+S0 pre-war,PMED,,7,C15
+S0 pre-war,PMED,,7,C16
+S0 pre-war,PMED,,7,C17
+S0 pre-war,PMED,,7,C22
+S0 pre-war,PCENTER,,7,C1
+S0 pre-war,PCENTER,,7,C6
+S0 pre-war,PCENTER,,7,C8
+S0 pre-war,PCENTER,,7,C10
+S0 pre-war,PCENTER,,7,C15
+S0 pre-war,PCENTER,,7,C17
+S0 pre-war,PCENTER,,7,C28
+S0 pre-war,MCLP,5.0,8,C2
+S0 pre-war,MCLP,5.0,8,C5
+S0 pre-war,MCLP,5.0,8,C6
+S0 pre-war,MCLP,5.0,8,C10
+S0 pre-war,MCLP,5.0,8,C15
+S0 pre-war,MCLP,5.0,8,C16
+S0 pre-war,MCLP,5.0,8,C17
+S0 pre-war,MCLP,5.0,8,C26
+S0 pre-war,MCLP,10.0,8,C1
+S0 pre-war,MCLP,10.0,8,C6
+S0 pre-war,MCLP,10.0,8,C8
+S0 pre-war,MCLP,10.0,8,C10
+S0 pre-war,MCLP,10.0,8,C14
+S0 pre-war,MCLP,10.0,8,C17
+S0 pre-war,MCLP,10.0,8,C22
+S0 pre-war,MCLP,10.0,8,C26
+S0 pre-war,MCLP,15.0,8,C14
+S0 pre-war,MCLP,15.0,8,C21
+S0 pre-war,MCLP,15.0,8,C22
+S0 pre-war,MCLP,15.0,8,C23
+S0 pre-war,MCLP,15.0,8,C25
+S0 pre-war,MCLP,15.0,8,C26
+S0 pre-war,MCLP,15.0,8,C27
+S0 pre-war,MCLP,15.0,8,C28
+S0 pre-war,PMED,,8,C2
+S0 pre-war,PMED,,8,C6
+S0 pre-war,PMED,,8,C10
+S0 pre-war,PMED,,8,C15
+S0 pre-war,PMED,,8,C16
+S0 pre-war,PMED,,8,C17
+S0 pre-war,PMED,,8,C22
+S0 pre-war,PMED,,8,C26
+S0 pre-war,PCENTER,,8,C1
+S0 pre-war,PCENTER,,8,C4
+S0 pre-war,PCENTER,,8,C6
+S0 pre-war,PCENTER,,8,C10
+S0 pre-war,PCENTER,,8,C15
+S0 pre-war,PCENTER,,8,C17
+S0 pre-war,PCENTER,,8,C18
+S0 pre-war,PCENTER,,8,C28
+S1 war core,MCLP,5.0,1,C10
+S1 war core,MCLP,10.0,1,C17
+S1 war core,MCLP,15.0,1,C17
+S1 war core,PMED,,1,C10
+S1 war core,PCENTER,,1,C18
+S1 war core,MCLP,5.0,2,C6
+S1 war core,MCLP,5.0,2,C10
+S1 war core,MCLP,10.0,2,C6
+S1 war core,MCLP,10.0,2,C17
+S1 war core,MCLP,15.0,2,C17
+S1 war core,MCLP,15.0,2,C18
+S1 war core,PMED,,2,C10
+S1 war core,PMED,,2,C17
+S1 war core,PCENTER,,2,C6
+S1 war core,PCENTER,,2,C18
+S1 war core,MCLP,5.0,3,C2
+S1 war core,MCLP,5.0,3,C6
+S1 war core,MCLP,5.0,3,C10
+S1 war core,MCLP,10.0,3,C10
+S1 war core,MCLP,10.0,3,C17
+S1 war core,MCLP,10.0,3,C26
+S1 war core,MCLP,15.0,3,C2
+S1 war core,MCLP,15.0,3,C17
+S1 war core,MCLP,15.0,3,C18
+S1 war core,PMED,,3,C6
+S1 war core,PMED,,3,C10
+S1 war core,PMED,,3,C17
+S1 war core,PCENTER,,3,C6
+S1 war core,PCENTER,,3,C17
+S1 war core,PCENTER,,3,C18
+S1 war core,MCLP,5.0,4,C2
+S1 war core,MCLP,5.0,4,C6
+S1 war core,MCLP,5.0,4,C10
+S1 war core,MCLP,5.0,4,C25
+S1 war core,MCLP,10.0,4,C6
+S1 war core,MCLP,10.0,4,C17
+S1 war core,MCLP,10.0,4,C23
+S1 war core,MCLP,10.0,4,C24
+S1 war core,MCLP,15.0,4,C9
+S1 war core,MCLP,15.0,4,C17
+S1 war core,MCLP,15.0,4,C18
+S1 war core,MCLP,15.0,4,C20
+S1 war core,PMED,,4,C6
+S1 war core,PMED,,4,C10
+S1 war core,PMED,,4,C17
+S1 war core,PMED,,4,C22
+S1 war core,PCENTER,,4,C6
+S1 war core,PCENTER,,4,C10
+S1 war core,PCENTER,,4,C17
+S1 war core,PCENTER,,4,C18
+S1 war core,MCLP,5.0,5,C2
+S1 war core,MCLP,5.0,5,C6
+S1 war core,MCLP,5.0,5,C10
+S1 war core,MCLP,5.0,5,C15
+S1 war core,MCLP,5.0,5,C25
+S1 war core,MCLP,10.0,5,C6
+S1 war core,MCLP,10.0,5,C17
+S1 war core,MCLP,10.0,5,C23
+S1 war core,MCLP,10.0,5,C24
+S1 war core,MCLP,10.0,5,C25
+S1 war core,MCLP,15.0,5,C8
+S1 war core,MCLP,15.0,5,C9
+S1 war core,MCLP,15.0,5,C17
+S1 war core,MCLP,15.0,5,C18
+S1 war core,MCLP,15.0,5,C20
+S1 war core,PMED,,5,C2
+S1 war core,PMED,,5,C6
+S1 war core,PMED,,5,C10
+S1 war core,PMED,,5,C17
+S1 war core,PMED,,5,C22
+S1 war core,PCENTER,,5,C6
+S1 war core,PCENTER,,5,C10
+S1 war core,PCENTER,,5,C15
+S1 war core,PCENTER,,5,C17
+S1 war core,PCENTER,,5,C18
+S1 war core,MCLP,5.0,6,C2
+S1 war core,MCLP,5.0,6,C6
+S1 war core,MCLP,5.0,6,C10
+S1 war core,MCLP,5.0,6,C13
+S1 war core,MCLP,5.0,6,C15
+S1 war core,MCLP,5.0,6,C22
+S1 war core,MCLP,10.0,6,C6
+S1 war core,MCLP,10.0,6,C17
+S1 war core,MCLP,10.0,6,C21
+S1 war core,MCLP,10.0,6,C23
+S1 war core,MCLP,10.0,6,C24
+S1 war core,MCLP,10.0,6,C25
+S1 war core,MCLP,15.0,6,C1
+S1 war core,MCLP,15.0,6,C13
+S1 war core,MCLP,15.0,6,C15
+S1 war core,MCLP,15.0,6,C16
+S1 war core,MCLP,15.0,6,C17
+S1 war core,MCLP,15.0,6,C18
+S1 war core,PMED,,6,C2
+S1 war core,PMED,,6,C6
+S1 war core,PMED,,6,C10
+S1 war core,PMED,,6,C17
+S1 war core,PMED,,6,C18
+S1 war core,PMED,,6,C22
+S1 war core,PCENTER,,6,C4
+S1 war core,PCENTER,,6,C6
+S1 war core,PCENTER,,6,C10
+S1 war core,PCENTER,,6,C15
+S1 war core,PCENTER,,6,C17
+S1 war core,PCENTER,,6,C18
+S1 war core,MCLP,5.0,7,C2
+S1 war core,MCLP,5.0,7,C6
+S1 war core,MCLP,5.0,7,C10
+S1 war core,MCLP,5.0,7,C15
+S1 war core,MCLP,5.0,7,C17
+S1 war core,MCLP,5.0,7,C20
+S1 war core,MCLP,5.0,7,C25
+S1 war core,MCLP,10.0,7,C6
+S1 war core,MCLP,10.0,7,C17
+S1 war core,MCLP,10.0,7,C20
+S1 war core,MCLP,10.0,7,C21
+S1 war core,MCLP,10.0,7,C23
+S1 war core,MCLP,10.0,7,C24
+S1 war core,MCLP,10.0,7,C25
+S1 war core,MCLP,15.0,7,C1
+S1 war core,MCLP,15.0,7,C13
+S1 war core,MCLP,15.0,7,C15
+S1 war core,MCLP,15.0,7,C16
+S1 war core,MCLP,15.0,7,C17
+S1 war core,MCLP,15.0,7,C18
+S1 war core,MCLP,15.0,7,C24
+S1 war core,PMED,,7,C2
+S1 war core,PMED,,7,C6
+S1 war core,PMED,,7,C10
+S1 war core,PMED,,7,C15
+S1 war core,PMED,,7,C17
+S1 war core,PMED,,7,C18
+S1 war core,PMED,,7,C22
+S1 war core,PCENTER,,7,C1
+S1 war core,PCENTER,,7,C6
+S1 war core,PCENTER,,7,C7
+S1 war core,PCENTER,,7,C10
+S1 war core,PCENTER,,7,C15
+S1 war core,PCENTER,,7,C17
+S1 war core,PCENTER,,7,C18
+S1 war core,MCLP,5.0,8,C2
+S1 war core,MCLP,5.0,8,C6
+S1 war core,MCLP,5.0,8,C10
+S1 war core,MCLP,5.0,8,C15
+S1 war core,MCLP,5.0,8,C17
+S1 war core,MCLP,5.0,8,C18
+S1 war core,MCLP,5.0,8,C20
+S1 war core,MCLP,5.0,8,C25
+S1 war core,MCLP,10.0,8,C6
+S1 war core,MCLP,10.0,8,C17
+S1 war core,MCLP,10.0,8,C20
+S1 war core,MCLP,10.0,8,C21
+S1 war core,MCLP,10.0,8,C23
+S1 war core,MCLP,10.0,8,C24
+S1 war core,MCLP,10.0,8,C25
+S1 war core,MCLP,10.0,8,C27
+S1 war core,MCLP,15.0,8,C1
+S1 war core,MCLP,15.0,8,C12
+S1 war core,MCLP,15.0,8,C13
+S1 war core,MCLP,15.0,8,C15
+S1 war core,MCLP,15.0,8,C16
+S1 war core,MCLP,15.0,8,C17
+S1 war core,MCLP,15.0,8,C18
+S1 war core,MCLP,15.0,8,C24
+S1 war core,PMED,,8,C2
+S1 war core,PMED,,8,C6
+S1 war core,PMED,,8,C10
+S1 war core,PMED,,8,C15
+S1 war core,PMED,,8,C17
+S1 war core,PMED,,8,C18
+S1 war core,PMED,,8,C22
+S1 war core,PMED,,8,C25
+S1 war core,PCENTER,,8,C1
+S1 war core,PCENTER,,8,C4
+S1 war core,PCENTER,,8,C6
+S1 war core,PCENTER,,8,C10
+S1 war core,PCENTER,,8,C15
+S1 war core,PCENTER,,8,C17
+S1 war core,PCENTER,,8,C18
+S1 war core,PCENTER,,8,C28
+S1b war extended,MCLP,5.0,1,C10
+S1b war extended,MCLP,10.0,1,C17
+S1b war extended,MCLP,15.0,1,C17
+S1b war extended,PMED,,1,C10
+S1b war extended,PCENTER,,1,C18
+S1b war extended,MCLP,5.0,2,C6
+S1b war extended,MCLP,5.0,2,C10
+S1b war extended,MCLP,10.0,2,C6
+S1b war extended,MCLP,10.0,2,C17
+S1b war extended,MCLP,15.0,2,C17
+S1b war extended,MCLP,15.0,2,C18
+S1b war extended,PMED,,2,C6
+S1b war extended,PMED,,2,C10
+S1b war extended,PCENTER,,2,C17
+S1b war extended,PCENTER,,2,C18
+S1b war extended,MCLP,5.0,3,C2
+S1b war extended,MCLP,5.0,3,C6
+S1b war extended,MCLP,5.0,3,C10
+S1b war extended,MCLP,10.0,3,C1
+S1b war extended,MCLP,10.0,3,C6
+S1b war extended,MCLP,10.0,3,C17
+S1b war extended,MCLP,15.0,3,C2
+S1b war extended,MCLP,15.0,3,C17
+S1b war extended,MCLP,15.0,3,C18
+S1b war extended,PMED,,3,C6
+S1b war extended,PMED,,3,C10
+S1b war extended,PMED,,3,C17
+S1b war extended,PCENTER,,3,C17
+S1b war extended,PCENTER,,3,C18
+S1b war extended,PCENTER,,3,C25
+S1b war extended,MCLP,5.0,4,C2
+S1b war extended,MCLP,5.0,4,C6
+S1b war extended,MCLP,5.0,4,C10
+S1b war extended,MCLP,5.0,4,C25
+S1b war extended,MCLP,10.0,4,C6
+S1b war extended,MCLP,10.0,4,C17
+S1b war extended,MCLP,10.0,4,C24
+S1b war extended,MCLP,10.0,4,C25
+S1b war extended,MCLP,15.0,4,C9
+S1b war extended,MCLP,15.0,4,C17
+S1b war extended,MCLP,15.0,4,C18
+S1b war extended,MCLP,15.0,4,C20
+S1b war extended,PMED,,4,C6
+S1b war extended,PMED,,4,C10
+S1b war extended,PMED,,4,C17
+S1b war extended,PMED,,4,C22
+S1b war extended,PCENTER,,4,C6
+S1b war extended,PCENTER,,4,C10
+S1b war extended,PCENTER,,4,C17
+S1b war extended,PCENTER,,4,C18
+S1b war extended,MCLP,5.0,5,C2
+S1b war extended,MCLP,5.0,5,C6
+S1b war extended,MCLP,5.0,5,C10
+S1b war extended,MCLP,5.0,5,C15
+S1b war extended,MCLP,5.0,5,C25
+S1b war extended,MCLP,10.0,5,C6
+S1b war extended,MCLP,10.0,5,C17
+S1b war extended,MCLP,10.0,5,C23
+S1b war extended,MCLP,10.0,5,C24
+S1b war extended,MCLP,10.0,5,C25
+S1b war extended,MCLP,15.0,5,C8
+S1b war extended,MCLP,15.0,5,C9
+S1b war extended,MCLP,15.0,5,C17
+S1b war extended,MCLP,15.0,5,C18
+S1b war extended,MCLP,15.0,5,C20
+S1b war extended,PMED,,5,C2
+S1b war extended,PMED,,5,C6
+S1b war extended,PMED,,5,C10
+S1b war extended,PMED,,5,C17
+S1b war extended,PMED,,5,C22
+S1b war extended,PCENTER,,5,C6
+S1b war extended,PCENTER,,5,C10
+S1b war extended,PCENTER,,5,C15
+S1b war extended,PCENTER,,5,C17
+S1b war extended,PCENTER,,5,C18
+S1b war extended,MCLP,5.0,6,C2
+S1b war extended,MCLP,5.0,6,C6
+S1b war extended,MCLP,5.0,6,C10
+S1b war extended,MCLP,5.0,6,C13
+S1b war extended,MCLP,5.0,6,C15
+S1b war extended,MCLP,5.0,6,C22
+S1b war extended,MCLP,10.0,6,C6
+S1b war extended,MCLP,10.0,6,C17
+S1b war extended,MCLP,10.0,6,C23
+S1b war extended,MCLP,10.0,6,C24
+S1b war extended,MCLP,10.0,6,C25
+S1b war extended,MCLP,10.0,6,C27
+S1b war extended,MCLP,15.0,6,C1
+S1b war extended,MCLP,15.0,6,C13
+S1b war extended,MCLP,15.0,6,C15
+S1b war extended,MCLP,15.0,6,C16
+S1b war extended,MCLP,15.0,6,C17
+S1b war extended,MCLP,15.0,6,C18
+S1b war extended,PMED,,6,C2
+S1b war extended,PMED,,6,C6
+S1b war extended,PMED,,6,C10
+S1b war extended,PMED,,6,C17
+S1b war extended,PMED,,6,C18
+S1b war extended,PMED,,6,C22
+S1b war extended,PCENTER,,6,C6
+S1b war extended,PCENTER,,6,C8
+S1b war extended,PCENTER,,6,C15
+S1b war extended,PCENTER,,6,C17
+S1b war extended,PCENTER,,6,C18
+S1b war extended,PCENTER,,6,C20
+S1b war extended,MCLP,5.0,7,C2
+S1b war extended,MCLP,5.0,7,C6
+S1b war extended,MCLP,5.0,7,C10
+S1b war extended,MCLP,5.0,7,C15
+S1b war extended,MCLP,5.0,7,C17
+S1b war extended,MCLP,5.0,7,C20
+S1b war extended,MCLP,5.0,7,C25
+S1b war extended,MCLP,10.0,7,C2
+S1b war extended,MCLP,10.0,7,C6
+S1b war extended,MCLP,10.0,7,C17
+S1b war extended,MCLP,10.0,7,C23
+S1b war extended,MCLP,10.0,7,C24
+S1b war extended,MCLP,10.0,7,C25
+S1b war extended,MCLP,10.0,7,C27
+S1b war extended,MCLP,15.0,7,C1
+S1b war extended,MCLP,15.0,7,C13
+S1b war extended,MCLP,15.0,7,C15
+S1b war extended,MCLP,15.0,7,C16
+S1b war extended,MCLP,15.0,7,C17
+S1b war extended,MCLP,15.0,7,C18
+S1b war extended,MCLP,15.0,7,C24
+S1b war extended,PMED,,7,C2
+S1b war extended,PMED,,7,C6
+S1b war extended,PMED,,7,C10
+S1b war extended,PMED,,7,C15
+S1b war extended,PMED,,7,C17
+S1b war extended,PMED,,7,C18
+S1b war extended,PMED,,7,C22
+S1b war extended,PCENTER,,7,C4
+S1b war extended,PCENTER,,7,C6
+S1b war extended,PCENTER,,7,C10
+S1b war extended,PCENTER,,7,C15
+S1b war extended,PCENTER,,7,C17
+S1b war extended,PCENTER,,7,C18
+S1b war extended,PCENTER,,7,C24
+S1b war extended,MCLP,5.0,8,C2
+S1b war extended,MCLP,5.0,8,C6
+S1b war extended,MCLP,5.0,8,C10
+S1b war extended,MCLP,5.0,8,C15
+S1b war extended,MCLP,5.0,8,C17
+S1b war extended,MCLP,5.0,8,C18
+S1b war extended,MCLP,5.0,8,C20
+S1b war extended,MCLP,5.0,8,C25
+S1b war extended,MCLP,10.0,8,C2
+S1b war extended,MCLP,10.0,8,C6
+S1b war extended,MCLP,10.0,8,C17
+S1b war extended,MCLP,10.0,8,C21
+S1b war extended,MCLP,10.0,8,C23
+S1b war extended,MCLP,10.0,8,C24
+S1b war extended,MCLP,10.0,8,C25
+S1b war extended,MCLP,10.0,8,C27
+S1b war extended,MCLP,15.0,8,C1
+S1b war extended,MCLP,15.0,8,C12
+S1b war extended,MCLP,15.0,8,C13
+S1b war extended,MCLP,15.0,8,C15
+S1b war extended,MCLP,15.0,8,C16
+S1b war extended,MCLP,15.0,8,C17
+S1b war extended,MCLP,15.0,8,C18
+S1b war extended,MCLP,15.0,8,C24
+S1b war extended,PMED,,8,C2
+S1b war extended,PMED,,8,C6
+S1b war extended,PMED,,8,C10
+S1b war extended,PMED,,8,C15
+S1b war extended,PMED,,8,C17
+S1b war extended,PMED,,8,C18
+S1b war extended,PMED,,8,C22
+S1b war extended,PMED,,8,C25
+S1b war extended,PCENTER,,8,C1
+S1b war extended,PCENTER,,8,C4
+S1b war extended,PCENTER,,8,C5
+S1b war extended,PCENTER,,8,C6
+S1b war extended,PCENTER,,8,C10
+S1b war extended,PCENTER,,8,C15
+S1b war extended,PCENTER,,8,C17
+S1b war extended,PCENTER,,8,C18

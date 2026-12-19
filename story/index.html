@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hospital Access in Wartime Khartoum · Story</title>
+<meta name="description" content="How the April 2023 hospital closures cut five-minute access in Khartoum Locality from 57% to 35%, and how a robust four-site plan wins it back, in fourteen steps.">
+<meta name="theme-color" content="#eceff1">
+<meta name="author" content="Mohamed A. Alkamel; Eltaib S. Ganawa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="../assets/khs.js"></script>
+<script>window.LANG=KH.lang()</script>
+<style>
+/* VOICE a guided read: one finding per step, the numbers from the paper
+   PICTURE Khartoum Locality: neighbourhood dots coloured by drive time, hospitals as blue H squares, new sites as vermilion stars
+   COLOUR ground #eceff1, ink #16212b, travel time teal → indigo, war #f42f95, hospitals #0072B2, recommended #D55E00
+   LAYOUT text top-left, map centre, stacked key right, Back/Next bottom-left; on a phone text, key, map, buttons */
+:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#f42f95;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
+html[lang=ar]{--serif:"Noto Naskh Arabic","Source Serif 4",serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+.prog{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));inset-inline:32px 170px;display:flex;gap:4px;z-index:5}
+.prog button{flex:1;height:14px;border:0;padding:5px 0;background:none;cursor:pointer}
+.prog button i{display:block;height:4px;background:#c3ccd4;transition:background .3s}
+.prog button.done i{background:#7d8892}.prog button.on i{background:var(--ink)}
+.prog .gap{width:8px;flex:none}
+.top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:24px;z-index:6;display:flex;gap:18px;align-items:center}
+.top a,.top button{font:700 15px var(--sans);color:var(--ink);text-decoration:none;background:none;border:0;padding:4px 2px;cursor:pointer}
+.top button{font-weight:600;color:var(--ink2)}
+#vis{position:fixed;inset:0;width:100%;height:100%;display:block;direction:ltr}
+.text{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));inset-inline-start:32px;width:min(390px,30vw);z-index:3}
+.kick{font:600 14px var(--sans);color:var(--ink2);margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.kick i{width:10px;height:10px;display:inline-block}
+h1{font:700 clamp(28px,2.6vw,38px)/1.14 var(--serif);letter-spacing:-.012em;margin:0;text-wrap:balance}
+html[lang=ar] h1{letter-spacing:0;line-height:1.35}
+.body{margin:14px 0 0;font-size:17px;line-height:1.62;color:#26323d}
+.body b{font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.ends{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ends a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 16px/1 var(--sans);padding:13px 16px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.ends a.p{background:var(--ink);border-color:var(--ink);color:#fff}
+.key{position:fixed;z-index:3;inset-inline-end:56px;top:150px;width:250px}
+.key .row{display:flex;gap:12px;margin:0 0 6px;opacity:0;transform:translateY(6px);animation:in .45s forwards}
+.key .sw{width:12px;flex:none;align-self:stretch;min-height:34px}
+.key .lab{font-size:15px;line-height:1.25;color:var(--ink2)}
+.key .lab b{display:block;font:700 21px/1.15 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.key .note{font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.4}
+@keyframes in{to{opacity:1;transform:none}}
+.nav{position:fixed;inset-inline-start:32px;bottom:calc(52px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:5}
+.nav button{height:46px;border:0;cursor:pointer;font:600 17px var(--sans);display:inline-flex;align-items:center;gap:12px}
+#prev{width:46px;justify-content:center;background:#fff;color:var(--ink)}#prev:disabled{opacity:.5;cursor:default}
+#next{background:var(--ink);color:#fff;padding:0 18px}
+html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.credit{position:fixed;inset-inline-start:32px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--ink3);z-index:5}
+.load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;font:600 18px var(--serif);color:var(--ink2);transition:opacity .4s}
+.load.gone{opacity:0;pointer-events:none}
+svg text{font-family:var(--sans)}
+.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);padding:8px 10px;font-size:14px;line-height:1.35;z-index:8;opacity:0;max-width:240px;box-shadow:0 4px 18px rgba(22,33,43,.12)}
+.tip b{display:block;font-size:15px}
+@media (max-width:820px){
+  body{overflow:auto}
+  .text{position:absolute;width:auto;inset-inline:16px}
+  h1{font-size:26px}.body{font-size:16px}
+  .key{position:absolute;inset-inline:16px;width:auto;display:flex;flex-wrap:wrap;gap:4px 16px}
+  .key .row{margin:0}.key .lab b{font-size:17px}.key .sw{min-height:28px}
+  .prog{inset-inline:16px 16px;top:12px}.top{top:24px;inset-inline-end:16px;gap:14px}.text{top:64px}
+  .nav{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.credit{display:none}
+  #vis{position:absolute}
+}
+</style>
+</head>
+<body>
+<div class="load" id="load">Loading Khartoum…</div>
+<svg id="vis" role="img" aria-label="Map of Khartoum Locality"></svg>
+<nav class="prog" id="prog" aria-label="Steps"></nav>
+<div class="top"><button id="langb" type="button"></button><a href="../web/" id="tomap"></a></div>
+<section class="text" aria-live="polite"><p class="kick" id="kick"></p><h1 id="title"></h1><div class="body" id="body"></div><div class="ends" id="ends"></div></section>
+<aside class="key" id="key"></aside>
+<div class="nav"><button id="prev" type="button" aria-label="Back"><span class="arr">←</span></button><button id="next" type="button"><span id="nextl"></span><span class="arr">→</span></button></div>
+<p class="credit" id="credit"></p>
+<div class="tip" id="tip"></div>
+<script>
+const AR=LANG==="ar";const C=KH.C;
+const T=(en,ar)=>AR?ar:en;
+const CH=[{n:3,c:C.tealD,en:"Before the war",ar:"قبل الحرب"},{n:4,c:C.war,en:"April 2023",ar:"أبريل 2023"},
+  {n:3,c:C.rec,en:"Rebuilding access",ar:"استعادة الوصول"},{n:3,c:C.indigo,en:"What holds",ar:"ما يصمد"},{n:1,c:C.ink,en:"Explore",ar:"استكشف"}];
+const nm=c=>{const f=D.byCode[c];return AR?f.ar:f.en};
+let D,S={},W,H,proj,path,svg,L={},cur=-1,box;
+document.getElementById("langb").textContent=AR?"English":"عربي";
+document.getElementById("langb").onclick=()=>KH.switchLang(LANG);
+document.getElementById("tomap").innerHTML=T("Map","الخريطة")+' <span style="font-size:12px">✕</span>';
+document.getElementById("credit").textContent=T("Alkamel & Ganawa · University of Khartoum · drive times from ArcGIS Network Analyst · population census 2008",
+  "الكامل وقناوة · جامعة الخرطوم · أزمنة القيادة من ArcGIS Network Analyst · السكان من تعداد 2008");
+document.getElementById("load").textContent=T("Loading Khartoum…","جارٍ تحميل الخرطوم…");
+
+const tc=(st)=>[{c:C.t5,v:st.share[0],en:"within 5 min",ar:"خلال 5 دقائق"},{c:C.t10,v:st.share[1],en:"5 to 10 min",ar:"من 5 إلى 10 دقائق"},
+  {c:C.t15,v:st.share[2],en:"10 to 15 min",ar:"من 10 إلى 15 دقيقة"},{c:C.t99,v:st.share[3],en:"more than 15 min",ar:"أكثر من 15 دقيقة"}]
+  .map(r=>({c:r.c,b:KH.fmt(r.v)+"%",l:T(r.en,r.ar)}));
+
+/* ---------- the fourteen steps ---------- */
+const STEPS=[
+ {k:["Khartoum Locality","محلية الخرطوم"],t:["1.44 million people, eleven public hospitals.","1.44 مليون نسمة وأحد عشر مستشفى حكوميًا."],
+  b:["Khartoum Locality is the core of Sudan's capital: <b>332</b> neighbourhoods home to <b>1.44 million</b> people at the 2008 census, served by <b>11</b> public hospitals. Each dot is a neighbourhood, sized by population; each blue square is a hospital.",
+     "محلية الخرطوم هي قلب العاصمة السودانية: <b>332</b> حيًّا يسكنها <b>1.44 مليون</b> نسمة وفق تعداد 2008، ويخدمها <b>11</b> مستشفى حكوميًا. كل نقطة حيّ بحجم سكانه، وكل مربع أزرق مستشفى."],
+  s:{dots:"grey",fac:"pre"},key:()=>[{c:"#b9c2c9",b:"332",l:T("neighbourhoods","حيًّا")},{c:"#b9c2c9",b:"1,444,781",l:T("residents, 2008 census","نسمة، تعداد 2008")},{c:C.blue,b:"11",l:T("public hospitals","مستشفى حكوميًا")}]},
+ {k:["Drive time, pre-war","زمن القيادة قبل الحرب"],t:["Before the war, 57% lived within five minutes of a hospital.","قبل الحرب، كان 57% من السكان على بُعد خمس دقائق من مستشفى."],
+  b:["Drive times along the road network, computed with ArcGIS Network Analyst, put <b>57.5%</b> of residents within 5 minutes of the nearest public hospital and <b>96.5%</b> within 10. The average trip took <b>4.9</b> minutes.",
+     "حُسبت أزمنة القيادة على شبكة الطرق باستخدام ArcGIS Network Analyst: كان <b>57.5%</b> من السكان على بُعد 5 دقائق من أقرب مستشفى حكومي، و<b>96.5%</b> على بُعد 10 دقائق، وبلغ متوسط الرحلة <b>4.9</b> دقيقة."],
+  s:{dots:"S0",fac:"pre"},key:()=>tc(S.st0)},
+ {k:["Drive time, pre-war","زمن القيادة قبل الحرب"],t:["The edges already waited longest.","الأطراف كانت تنتظر أطول من غيرها."],
+  b:["Access was never even. On the western edge and in the far south, away from the central belt, trips took <b>10 to 17</b> minutes; the slowest, at <b>16.9</b> minutes, lay at the southern tip of the locality.",
+     "لم يكن الوصول متكافئًا قط. فعلى الطرف الغربي وفي أقصى الجنوب، بعيدًا عن الحزام الأوسط، استغرقت الرحلة من <b>10 إلى 17</b> دقيقة، وأبطؤها <b>16.9</b> دقيقة عند الطرف الجنوبي للمحلية."],
+  s:{dots:"S0far",fac:"pre",ann:"south"},key:()=>[{c:C.t15,b:"14",l:T("neighbourhoods over 10 min","حيًّا فوق 10 دقائق")},{c:C.t15,b:KH.fmt(S.st0.share[2]+S.st0.share[3])+"%",l:T("of residents","من السكان")},{c:C.t99,b:"16.9 min",l:T("longest trip","أطول رحلة")}]},
+ {k:["15 April 2023","15 أبريل 2023"],t:["Then five hospitals stopped.","ثم توقفت خمسة مستشفيات."],
+  b:["When fighting reached central Khartoum, <b>Khartoum</b>, <b>Ibn Sina</b>, <b>Turkish</b> and <b>Bashayir</b> hospitals were reported out of service, and <b>Ibrahim Malik</b> lost its generator fuel. Six public hospitals were left.",
+     "حين بلغ القتال وسط الخرطوم، أُفيد بخروج مستشفيات <b>الخرطوم</b> و<b>ابن سينا</b> و<b>التركي</b> و<b>بشائر</b> عن الخدمة، وفقد مستشفى <b>إبراهيم مالك</b> وقود مولداته. بقيت ستة مستشفيات حكومية فقط."],
+  s:{dots:"grey",fac:"war",labels:["H2","H4","H7","H8","H11"]},key:()=>[{c:C.blue,b:"6",l:T("hospitals still working","مستشفيات ما تزال تعمل")},{c:"#c9cfd4",b:"5",l:T("closed or disrupted","مغلقة أو متعطلة")}]},
+ {k:["Drive time, wartime","زمن القيادة أثناء الحرب"],t:["Five-minute access fell from 57% to 35%.","تراجع الوصول خلال خمس دقائق من 57% إلى 35%."],
+  b:["With the same roads and the same people, only <b>35.2%</b> of residents were still within 5 minutes. The average trip rose from 4.9 to <b>6.2</b> minutes, and the longest from 16.9 to <b>21.0</b>.",
+     "بالطرق نفسها والسكان أنفسهم، لم يبقَ سوى <b>35.2%</b> على بُعد 5 دقائق. وارتفع متوسط الرحلة من 4.9 إلى <b>6.2</b> دقيقة، وأطولها من 16.9 إلى <b>21.0</b> دقيقة."],
+  s:{dots:"S1b",fac:"war"},key:()=>tc(S.st1)},
+ {k:["Extra minutes","الدقائق الإضافية"],t:["The closures hit the centre hardest.","الإغلاقات أصابت الوسط أكثر من غيره."],
+  b:["Drive times rose most in the dense central belt around the closed hospitals. <b>28%</b> of residents now drive more than two extra minutes, and one neighbourhood <b>8.8</b> more.",
+     "ارتفعت أزمنة القيادة أكثر ما ارتفعت في الحزام الأوسط المكتظ حول المستشفيات المغلقة. صار <b>28%</b> من السكان يقودون أكثر من دقيقتين إضافيتين، وأحد الأحياء <b>8.8</b> دقيقة إضافية."],
+  s:{hex:1,fac:"war",ann:"centre"},key:()=>[{c:C.t99,b:KH.fmt(S.dsh[3],0)+"%",l:T("more than 4 min longer","أطول بأكثر من 4 دقائق")},{c:C.t15,b:KH.fmt(S.dsh[2],0)+"%",l:T("2 to 4 min longer","أطول بدقيقتين إلى 4")},
+    {c:C.t10,b:KH.fmt(S.dsh[1],0)+"%",l:T("up to 2 min longer","أطول بما يصل إلى دقيقتين")},{c:C.cream,b:KH.fmt(S.dsh[0],0)+"%",l:T("no change","بلا تغيير")}],note:["Hexagons of 1 km², population-weighted","سداسيات مساحتها 1 كم²، مرجّحة بالسكان"]},
+ {k:["One facility at a time","منشأة واحدة في كل مرة"],t:["Bashayir was a single point of failure.","كان مستشفى بشائر نقطة فشل منفردة."],
+  b:["Removing one facility at a time shows how many residents depend on it alone. Losing <b>Bashayir</b> takes 5-minute access away from <b>123,094</b> residents, more than any other; Soba (<b>106,491</b>) and Best Care (<b>105,093</b>) come next.",
+     "إزالة منشأة واحدة في كل مرة تكشف عدد من يعتمدون عليها وحدها. فقدان <b>بشائر</b> يحرم <b>123,094</b> نسمة من الوصول خلال 5 دقائق، وهو الأعلى بين الجميع، يليه سوبا (<b>106,491</b>) وبست كير (<b>105,093</b>)."],
+  s:{dots:"faint",fac:"lost",labels:["H7","H6","C10"]},key:()=>["H7","H6","C10","H5","H4"].map(c=>({c:C.war,b:KH.fint(D.byCode[c].lost),l:nm(c)})),note:["Residents who lose 5-minute access","السكان الذين يفقدون الوصول خلال 5 دقائق"]},
+ {k:["28 candidate sites","28 موقعًا مرشحًا"],t:["Four models, one short list.","أربعة نماذج وقائمة قصيرة واحدة."],
+  b:["We tested <b>28</b> candidate sites with four location-allocation models, p-median, maximal covering, set covering and p-centre, for each scenario and for one to six new sites. A few sites came up again and again.",
+     "اختبرنا <b>28</b> موقعًا مرشحًا بأربعة نماذج للتوزيع المكاني: الوسيط-p، والتغطية القصوى، وتغطية المجموعة، والمركز-p، لكل سيناريو ولعدد من موقع واحد إلى ستة مواقع جديدة. وتكررت مواقع قليلة مرة بعد مرة."],
+  s:{dots:"faint",fac:"cand",labels:["C17","C10","C6"]},key:()=>["C17","C10","C6","C18","C15","C2"].map(c=>({c:C.rec,b:D.byCode[c].sel+"×",l:nm(c)})),note:["Times selected across all model runs","عدد مرات الاختيار في جميع تشغيلات النماذج"]},
+ {k:["New sites vs. coverage","المواقع الجديدة والتغطية"],t:["Three new sites are not enough.","ثلاثة مواقع جديدة لا تكفي."],
+  b:["Under the wartime closures, the best three sites restore 5-minute access to <b>55.3%</b>, still below the pre-war <b>57.5%</b>. A fourth site is the first to pass it.",
+     "في ظل إغلاقات الحرب، تعيد أفضل ثلاثة مواقع الوصول خلال 5 دقائق إلى <b>55.3%</b>، وهو ما يزال دون مستوى ما قبل الحرب <b>57.5%</b>. الموقع الرابع هو أول ما يتجاوزه."],
+  s:{dots:"faint",fac:"war",chart:"pcurve"},key:()=>D.pcurve.mclp.slice(0,5).map((v,p)=>({c:p===4?C.rec:p?"#e5a57a":"#c9cfd4",b:KH.fmt(v)+"%",l:p?T(p+(p>1?" new sites":" new site"),p+" "+(p>1?"مواقع جديدة":"موقع جديد")):T("no new site","بلا مواقع جديدة")}))},
+ {k:["The robust plan","الخطة المتينة"],t:["A robust four-site plan wins the lost access back.","خطة متينة من أربعة مواقع تستعيد الوصول المفقود."],
+  b:["Opening <b>Jarash</b>, <b>Dar Al-Fouad</b>, <b>Best Care</b> and site <b>C25</b> brings 5-minute access to <b>59.4%</b>, above the pre-war level. The plan was chosen to do well in every scenario: its worst-case regret is <b>1.7</b> points.",
+     "افتتاح <b>جرش</b> و<b>دار الفؤاد</b> و<b>بست كير</b> والموقع <b>C25</b> يرفع الوصول خلال 5 دقائق إلى <b>59.4%</b>، أي فوق مستوى ما قبل الحرب. اختيرت الخطة لتؤدي جيدًا في كل السيناريوهات: أقصى ندم لها <b>1.7</b> نقطة مئوية."],
+  s:{dots:"rob",fac:"plan",alloc:1,labels:["C2","C6","C10","C25"]},key:()=>tc(S.str)},
+ {k:["Efficiency and equity","الكفاءة والعدالة"],t:["Fairness costs a tenth of a minute.","العدالة تكلّف عُشر دقيقة."],
+  b:["Among three-site plans on the pre-war network, the most efficient gives a mean trip of <b>4.20</b> minutes with a Gini of <b>0.272</b>; the most equal gives <b>4.30</b> minutes and <b>0.250</b>. Equity costs <b>0.10</b> minutes per trip but shortens the longest ones.",
+     "بين خطط المواقع الثلاثة على شبكة ما قبل الحرب، تعطي الخطة الأكفأ متوسط رحلة <b>4.20</b> دقيقة ومعامل جيني <b>0.272</b>، وتعطي الخطة الأعدل <b>4.30</b> دقيقة و<b>0.250</b>. العدالة تكلّف <b>0.10</b> دقيقة في الرحلة، لكنها تقصّر الرحلات الأطول."],
+  s:{dots:"faint",fac:"war",chart:"pareto"},key:()=>[{c:C.blue,b:"4.20 min · 0.272",l:T("most efficient: C2, C6, C10","الأكفأ: C2 وC6 وC10")},{c:C.indigo,b:"4.30 min · 0.250",l:T("most equal: C10, C15, C17","الأعدل: C10 وC15 وC17")}],note:["Gini of population-weighted drive time","معامل جيني لزمن القيادة المرجّح بالسكان"]},
+ {k:["300 simulations","300 محاكاة"],t:["Two sites hold under uncertainty.","موقعان يصمدان أمام عدم اليقين."],
+  b:["We re-ran the 5-minute model <b>300</b> times with drive times, wartime slowdown and population perturbed at random. <b>Dar Al-Fouad</b> was chosen in <b>97%</b> of runs and <b>Best Care</b> in <b>93%</b>: they are the safest first investments.",
+     "أعدنا تشغيل نموذج الدقائق الخمس <b>300</b> مرة مع تغيير عشوائي في أزمنة القيادة وتباطؤ الحرب والسكان. اختير <b>دار الفؤاد</b> في <b>97%</b> من التشغيلات و<b>بست كير</b> في <b>93%</b>، فهما أكثر الاستثمارات الأولى أمانًا."],
+  s:{dots:"faint",fac:"mc",labels:["C6","C10","C14","C2"]},key:()=>["C6","C10","C14","C2","C1"].map(c=>({c:C.rec,b:Math.round(D.byCode[c].mc)+"%",l:nm(c)})),note:["Share of runs selecting the site, wartime scenario","نسبة التشغيلات التي اختارت الموقع، سيناريو الحرب"]},
+ {k:["Implementation risk","مخاطر التنفيذ"],t:["The plan's biggest risks are not on the map.","أكبر مخاطر الخطة لا تظهر على الخريطة."],
+  b:["Attacks on health care, displaced health workers, power and fuel, and medical supplies rank highest in the implementation risk register. Ratings are expert judgement based on WHO and UN reports.",
+     "تتصدر سجلَّ مخاطر التنفيذ الهجماتُ على الرعاية الصحية، ونزوحُ العاملين الصحيين، ونقصُ الكهرباء والوقود، وتعطلُ الإمدادات الطبية. التقديرات حكم خبراء مبني على تقارير منظمة الصحة العالمية والأمم المتحدة."],
+  s:{dots:"faint",fac:"plan",chart:"matrix"},key:()=>D.risk.slice(0,5).map(r=>({c:r.score>=16?C.war:r.score>=12?"#f891b8":C.t15,b:r.id+" · "+r.score,l:RISK[r.id][AR?1:0]}))},
+ {k:["Your turn","دورك"],t:["Explore every neighbourhood yourself.","استكشف كل حيّ بنفسك."],
+  b:["Switch scenarios, change the time standard and build your own plan on the interactive map. Every number is computed live from the 332 × 39 drive-time matrix.",
+     "بدّل السيناريوهات، وغيّر معيار الزمن، وابنِ خطتك الخاصة على الخريطة التفاعلية. كل رقم يُحسب مباشرة من مصفوفة أزمنة القيادة 332 × 39."],
+  s:{dots:"rob",fac:"plan"},ends:1,key:()=>[{c:C.t5,b:"57.5%",l:T("pre-war, within 5 min","قبل الحرب، خلال 5 دقائق")},{c:C.war,b:"35.2%",l:T("wartime","أثناء الحرب")},{c:C.rec,b:"59.4%",l:T("with the robust plan","مع الخطة المتينة")}]}
+];
+const RISK={R1:["Attacks on health care","الهجمات على الرعاية الصحية"],R2:["Health-worker displacement","نزوح العاملين الصحيين"],R3:["Power and fuel shortages","نقص الكهرباء والوقود"],
+ R4:["Medical supply disruption","تعطل الإمدادات الطبية"],R5:["Displacement outdates 2008 data","النزوح يقادم بيانات 2008"],R6:["Road closures and checkpoints","إغلاق الطرق ونقاط التفتيش"],
+ R7:["Funding shortfall","نقص التمويل"],R8:["Uncertain candidate list","قائمة مرشحين غير مؤكدة"]};
+
+/* ---------- progress bar ---------- */
+const prog=document.getElementById("prog");let si=0;
+CH.forEach((ch,ci)=>{for(let i=0;i<ch.n;i++){const b=document.createElement("button");b.type="button";const k=si++;b.dataset.i=k;b.innerHTML="<i></i>";
+  b.setAttribute("aria-label",T(`Step ${k+1}: `,`الخطوة ${k+1}: `)+T(ch.en,ch.ar));b.onclick=()=>go(k);prog.appendChild(b)}
+  if(ci<CH.length-1){const g=document.createElement("span");g.className="gap";prog.appendChild(g)}});
+const chOf=i=>{let a=0;for(const ch of CH){if(i<a+ch.n)return ch;a+=ch.n}};
+
+/* ---------- map ---------- */
+function layout(){
+  W=innerWidth;H=innerHeight;const mob=W<=820;
+  svg.attr("width",W).attr("height",mob?Math.max(H,760):H);
+  if(mob){const tb=document.querySelector(".text").getBoundingClientRect();const kt=tb.bottom+12;document.getElementById("key").style.top=kt+"px";
+    const top=kt+(document.getElementById("key").offsetHeight||60)+8;box=[[16,top],[W-16,Math.max(top+300,H-76)]]}
+  else{const tw=Math.min(390,W*.30)+64;box=AR?[[300+40,72],[W-tw-20,H-70]]:[[tw+20,72],[W-310,H-70]]}
+  proj=d3.geoMercator().fitExtent(box,{type:"Feature",geometry:D.loc});path=d3.geoPath(proj);
+}
+function draw(){
+  svg.selectAll("*").remove();
+  const gl=KH.glow(svg,"glow");
+  L.base=svg.append("g");
+  L.base.append("path").datum(D.loc).attr("d",path).attr("fill","#1d2a2a").attr("opacity",.16).attr("filter",gl);
+  L.base.append("path").datum(D.loc).attr("d",path).attr("fill","#fff").attr("stroke","#7c8784").attr("stroke-width",.8);
+  svg.append("clipPath").attr("id","clip").append("path").datum(D.loc).attr("d",path);
+  L.map=svg.append("g");
+  L.hex=L.map.append("g").attr("clip-path","url(#clip)").attr("opacity",0);
+  L.hex.selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).attr("fill",h=>KH.dcol(h.dt)).attr("stroke","#fff").attr("stroke-width",1);
+  L.alloc=L.map.append("g").attr("opacity",0);
+  L.dots=L.map.append("g");
+  const r=d3.scaleSqrt().domain([0,30000]).range([0,Math.min(10,W/150)]);
+  const order=d3.range(D.n).sort((a,b)=>D.dem.pop[b]-D.dem.pop[a]);
+  L.dsel=L.dots.selectAll("circle").data(order).join("circle").attr("cx",i=>proj(D.dem.xy[i])[0]).attr("cy",i=>proj(D.dem.xy[i])[1])
+    .attr("r",i=>Math.max(1.8,r(D.dem.pop[i]))).attr("fill","#b9c2c9").attr("stroke","#fff").attr("stroke-width",.6)
+    .on("pointermove",(e,i)=>tip(e,`<b>${D.dem.nm[i]||T("Neighbourhood","حي")} </b>${KH.fint(D.dem.pop[i])} ${T("residents","نسمة")}<br>${T("Pre-war","قبل الحرب")}: ${KH.fmt(S.s0.t[i])} ${T("min","د")} · ${T("Wartime","الحرب")}: ${KH.fmt(S.s1.t[i])} ${T("min","د")}<br>${T("With plan","مع الخطة")}: ${KH.fmt(S.sr.t[i])} ${T("min","د")}`)).on("pointerleave",untip);
+  L.fac=svg.append("g");L.ann=svg.append("g");L.chart=svg.append("g");
+}
+const tipEl=document.getElementById("tip");
+function tip(e,h){tipEl.innerHTML=h;tipEl.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-250);tipEl.style.left=x+"px";tipEl.style.top=(e.clientY+14)+"px"}
+function untip(){tipEl.style.opacity=0}
+
+function render(st,first){
+  const dur=first?0:700;
+  const fillFor={grey:()=>"#b9c2c9",faint:()=>"#c9d0d6",S0:i=>KH.tcol(S.s0.t[i]),S1b:i=>KH.tcol(S.s1.t[i]),rob:i=>KH.tcol(S.sr.t[i]),S0far:i=>S.s0.t[i]>10?KH.tcol(S.s0.t[i]):"#d5dbe0"};
+  const dm=st.dots||"none";
+  L.dsel.transition().duration(dur).attr("fill",dm==="none"?"#ccc":fillFor[dm]).attr("opacity",dm==="none"||st.hex?0:dm==="faint"?.55:1);
+  L.dots.style("pointer-events",dm==="none"||st.hex||st.chart?"none":"auto");
+  L.hex.transition().duration(dur).attr("opacity",st.hex?1:0);
+  L.map.transition().duration(dur).attr("opacity",st.chart?.22:1);L.base.transition().duration(dur).attr("opacity",st.chart?.35:1);
+  // allocation lines
+  L.alloc.selectAll("*").remove();
+  if(st.alloc){L.alloc.selectAll("path").data(d3.range(D.n)).join("path").attr("d",i=>{const a=proj(D.dem.xy[i]),b=proj(D.byCode[S.sr.near[i]].xy);return `M${a}L${b}`})
+    .attr("stroke",i=>S.sr.near[i][0]==="C"?C.rec:"#8a95a0").attr("stroke-width",.6).attr("opacity",i=>S.sr.near[i][0]==="C"?.55:.35)}
+  L.alloc.transition().duration(dur).attr("opacity",st.alloc?1:0);
+  drawFac(st,dur);drawAnn(st,dur);drawChart(st,dur);
+}
+function drawFac(st,dur){
+  const g=L.fac;g.selectAll("*").remove();if(st.chart&&st.chart!=="matrix"){} const mode=st.fac;const fade=st.chart?0.25:1;
+  const G=g.append("g").attr("opacity",0);G.transition().duration(dur).attr("opacity",fade);
+  const lost=d3.scaleSqrt().domain([0,125000]).range([0,Math.min(38,W/38)]);
+  if(mode==="lost"){D.fac.filter(f=>f.lost>0).sort((a,b)=>b.lost-a.lost).forEach(f=>{const [x,y]=proj(f.xy);
+    G.append("circle").attr("cx",x).attr("cy",y).attr("r",lost(f.lost)).attr("fill",C.war).attr("fill-opacity",.18).attr("stroke",C.war).attr("stroke-width",1.2)})}
+  const sel=d3.scaleSqrt().domain([0,86]).range([30,420]),mc=d3.scaleSqrt().domain([0,100]).range([30,460]);
+  D.fac.forEach(f=>{const [x,y]=proj(f.xy);let s;
+    if(f.h){const closed=mode!=="pre"&&D.closed.S1b.includes(f.code);s=KH.hospital(G,x,y,{closed,size:W<=820?12:15})}
+    else if(f.code==="C28")return;
+    else if((mode==="plan"||mode==="lost")&&D.robust.includes(f.code))s=KH.star(G,x,y,{rec:1,area:W<=820?220:320});
+    else if(mode==="cand")s=f.sel?KH.star(G,x,y,{rec:f.sel>=60,area:f.sel>=60?sel(f.sel):sel(f.sel),col:C.rec}):KH.star(G,x,y,{area:40});
+    else if(mode==="mc")s=f.mc>=1?KH.star(G,x,y,{rec:f.mc>=90,area:mc(f.mc),col:C.rec}):KH.star(G,x,y,{area:40});
+    else if(mode==="plan")s=KH.star(G,x,y,{area:70});
+    else return;
+    s.style("cursor","default").on("pointermove",e=>tip(e,`<b>${nm(f.code)}</b>${f.code} · ${f.h?(D.closed.S1b.includes(f.code)&&mode!=="pre"?T("closed or disrupted, 2023","مغلق أو متعطل، 2023"):T("public hospital","مستشفى حكومي")):T("candidate site","موقع مرشح")}${f.lost?`<br>${T("Residents depending on it","سكان يعتمدون عليه")}: ${KH.fint(f.lost)}`:""}${f.mc?`<br>${T("Chosen in","اختير في")} ${Math.round(f.mc)}% ${T("of simulations","من المحاكاة")}`:""}`)).on("pointerleave",untip);
+  });
+  // labels
+  (st.labels||[]).forEach((c,k)=>{const f=D.byCode[c];const [x,y]=proj(f.xy);const right=AR?x<(box[0][0]+box[1][0])/2:x<(box[0][0]+box[1][0])/2+40;
+    const t=G.append("text").attr("x",x+(right?14:-14)).attr("y",y+4+(c==="H8"?-10:c==="H11"?10:0)).attr("text-anchor",right?"start":"end")
+      .style("font",`700 ${W<=820?12:14}px var(--sans)`).attr("fill",C.ink).attr("paint-order","stroke").attr("stroke","#fff").attr("stroke-width",4).attr("stroke-linejoin","round").text(nm(c))});
+}
+function drawAnn(st,dur){
+  const g=L.ann;g.selectAll("*").remove();if(!st.ann)return;const G=g.append("g").attr("opacity",0);G.transition().delay(dur*.6).duration(400).attr("opacity",1);
+  const call=(pt,dx,dy,big,small)=>{const [x,y]=proj(pt);const tx=x+dx,ty=y+dy;
+    G.append("path").attr("d",`M${tx-(dx>0?6:-6)},${ty-6} C${(tx+x)/2},${ty-6} ${x+(dx>0?20:-20)},${y+ (dy>0?18:-18)} ${x+(dx>0?6:-6)},${y+(dy>0?5:-5)}`).attr("fill","none").attr("stroke",C.ink).attr("stroke-width",1);
+    G.append("text").attr("x",tx).attr("y",ty-4).attr("text-anchor",dx>0?"start":"end").style("font","700 17px var(--serif)").attr("fill",C.ink).text(big);
+    G.append("text").attr("x",tx).attr("y",ty+14).attr("text-anchor",dx>0?"start":"end").style("font","14px var(--sans)").attr("fill",C.ink2).text(small)};
+  const mob=W<=820;
+  if(st.ann==="south")call([32.51107,15.38132],mob?-40:110,mob?40:20,T("16.9 min","16.9 دقيقة"),T("slowest pre-war trip","أبطأ رحلة قبل الحرب"));
+  if(st.ann==="centre"){let bi=0;D.hex.forEach((h,i)=>{if(h.dt>D.hex[bi].dt)bi=i});const c=d3.geoCentroid({type:"Polygon",coordinates:[D.hex[bi].g]});
+    call(c,mob?-50:230,mob?-40:-150,T("+"+KH.fmt(D.hex[bi].dt)+" min","+"+KH.fmt(D.hex[bi].dt)+" دقيقة"),T("largest rise, central belt","أكبر زيادة، الحزام الأوسط"))}
+}
+function drawChart(st,dur){
+  const g=L.chart;g.selectAll("*").remove();if(!st.chart)return;
+  const [[x0,y0],[x1,y1]]=box;const w=Math.min(620,x1-x0),h=Math.min(420,(y1-y0)*.72);const ox=x0+(x1-x0-w)/2,oy=y0+(y1-y0-h)/2;
+  const G=g.append("g").attr("transform",`translate(${ox},${oy})`).attr("opacity",0);G.transition().delay(dur*.4).duration(500).attr("opacity",1);
+  G.append("rect").attr("x",-28).attr("y",-40).attr("width",w+56).attr("height",h+92).attr("fill","#fff").attr("opacity",.9);
+  const ax=s=>s.style("font","13px var(--sans)").call(a=>a.select(".domain").remove()).call(a=>a.selectAll("line").attr("stroke","#e1e6ea"));
+  const lab=(x,y,t,a,o)=>G.append("text").attr("x",x).attr("y",y).attr("text-anchor",a||"start").style("font",(o&&o.f)||"13px var(--sans)").attr("fill",(o&&o.c)||C.ink2).text(t);
+  if(st.chart==="pcurve"){
+    const v=D.pcurve.mclp.slice(0,7);const x=d3.scalePoint().domain(d3.range(7)).range(AR?[w-30,30]:[30,w-30]),y=d3.scaleLinear().domain([30,65]).range([h,0]);
+    G.append("g").call(d3.axisLeft(y).ticks(5).tickSize(-w).tickFormat(d=>d+"%")).call(ax).attr("transform",AR?`translate(${w},0)`:"").selectAll("text").attr("fill",C.ink3);
+    G.append("g").attr("transform",`translate(0,${h})`).call(d3.axisBottom(x).tickSize(0).tickPadding(10)).call(ax);
+    lab(w/2,h+38,T("number of new sites","عدد المواقع الجديدة"),"middle");
+    G.append("line").attr("x1",0).attr("x2",w).attr("y1",y(57.46)).attr("y2",y(57.46)).attr("stroke",C.t15).attr("stroke-dasharray","5 4").attr("stroke-width",1.5);
+    lab(AR?w:0,y(57.46)-8,T("pre-war level 57.5%","مستوى ما قبل الحرب 57.5%"),AR?"end":"start",{c:C.t15,f:"600 13px var(--sans)"});
+    G.append("path").datum(v).attr("d",d3.line().x((d,i)=>x(i)).y(d=>y(d))).attr("fill","none").attr("stroke",C.ink).attr("stroke-width",2);
+    G.selectAll("circle").data(v).join("circle").attr("cx",(d,i)=>x(i)).attr("cy",d=>y(d)).attr("r",(d,i)=>i===4?8:5).attr("fill",(d,i)=>i===4?C.rec:i===3?"#fff":C.ink).attr("stroke",(d,i)=>i===3?C.ink:"#fff").attr("stroke-width",1.5);
+    G.selectAll("text.v").data(v).join("text").attr("class","v").attr("x",(d,i)=>x(i)).attr("y",d=>y(d)-14).attr("text-anchor","middle").style("font",(d,i)=>i===4||i===3?"700 15px var(--sans)":"13px var(--sans)").attr("fill",C.ink).text(d=>KH.fmt(d)+"%");
+    lab(AR?w:0,-14,T("Share of residents within 5 min, wartime, best sites for each count","نسبة السكان خلال 5 دقائق أثناء الحرب، بأفضل المواقع لكل عدد"),AR?"end":"start",{c:C.ink,f:"600 14px var(--sans)"});
+  }
+  if(st.chart==="pareto"){
+    const P=D.pareto;const x=d3.scaleLinear().domain([4.18,4.31]).range(AR?[w,0]:[0,w]),y=d3.scaleLinear().domain([0.248,0.274]).range([h,0]);
+    G.append("g").call(d3.axisLeft(y).ticks(5).tickSize(-w).tickFormat(d3.format(".3f"))).call(ax).attr("transform",AR?`translate(${w},0)`:"").selectAll("text").attr("fill",C.ink3);
+    G.append("g").attr("transform",`translate(0,${h})`).call(d3.axisBottom(x).ticks(5).tickSize(0).tickPadding(10).tickFormat(d=>d.toFixed(2))).call(ax);
+    lab(w/2,h+38,T("mean drive time, minutes → less efficient","متوسط زمن القيادة بالدقائق ← أقل كفاءة"),"middle");
+    G.append("path").datum(P).attr("d",d3.line().x(d=>x(d.wmean)).y(d=>y(d.gini))).attr("fill","none").attr("stroke",C.ink3).attr("stroke-dasharray","3 3");
+    G.selectAll("circle").data(P).join("circle").attr("cx",d=>x(d.wmean)).attr("cy",d=>y(d.gini)).attr("r",(d,i)=>i===0||i===P.length-1?8:5)
+      .attr("fill",(d,i)=>i===0?C.blue:i===P.length-1?C.indigo:"#fff").attr("stroke",(d,i)=>i===0||i===P.length-1?"#fff":C.ink).attr("stroke-width",1.5);
+    const e=P[0],q=P[P.length-1];
+    lab(x(e.wmean)+(AR?-14:14),y(e.gini)+5,T("most efficient · ","الأكفأ · ")+e.sites.replace(/;/g,", "),AR?"end":"start",{c:C.blue,f:"600 14px var(--sans)"});
+    lab(x(q.wmean)+(AR?14:-14),y(q.gini)+5,T("most equal · ","الأعدل · ")+q.sites.replace(/;/g,", "),AR?"start":"end",{c:C.indigo,f:"600 14px var(--sans)"});
+    lab(AR?w:0,-14,T("Gini of drive time (lower is fairer), Pareto front of three-site plans","معامل جيني لزمن القيادة (الأقل أعدل)، جبهة باريتو لخطط المواقع الثلاثة"),AR?"end":"start",{c:C.ink,f:"600 14px var(--sans)"});
+  }
+  if(st.chart==="matrix"){
+    const n=5,s=Math.min(w,h)/n*.92,gx=(w-s*n)/2+(AR?-10:20),gy=(h-s*n)/2;const M=G.append("g").attr("transform",`translate(${gx},${gy})`);
+    const band=v=>v>=16?C.war:v>=12?"#f891b8":v>=6?"#a591b7":C.t10;
+    for(let l=1;l<=5;l++)for(let im=1;im<=5;im++){const xx=AR?(5-im)*s:(im-1)*s;M.append("rect").attr("x",xx).attr("y",(5-l)*s).attr("width",s-2).attr("height",s-2).attr("fill",band(l*im)).attr("opacity",.38)}
+    const byCell=d3.group(D.risk,r=>r.L+"-"+r.I);
+    byCell.forEach((rs,k)=>{const [l,im]=k.split("-").map(Number);rs.forEach((r,j)=>{const cx=(AR?(5-im):(im-1))*s+s/2+(rs.length>1?(j-(rs.length-1)/2)*s*.36:0),cy=(5-l)*s+s/2;
+      M.append("circle").attr("cx",cx).attr("cy",cy).attr("r",s*.17).attr("fill","#fff").attr("stroke",C.ink).attr("stroke-width",1.4);
+      M.append("text").attr("x",cx).attr("y",cy+4.5).attr("text-anchor","middle").style("font","700 13px var(--sans)").attr("fill",C.ink).text(r.id)})});
+    M.append("text").attr("x",s*n/2).attr("y",s*n+24).attr("text-anchor","middle").style("font","13px var(--sans)").attr("fill",C.ink2).text(T("impact →","الأثر ←"));
+    M.append("text").attr("transform",`translate(${AR?s*n+18:-12},${s*n/2}) rotate(-90)`).attr("text-anchor","middle").style("font","13px var(--sans)").attr("fill",C.ink2).text(T("likelihood →","الاحتمال →"));
+    lab(AR?w:0,-14,T("Implementation risk register, likelihood × impact","سجل مخاطر التنفيذ، الاحتمال × الأثر"),AR?"end":"start",{c:C.ink,f:"600 14px var(--sans)"});
+  }
+}
+
+/* ---------- text and key ---------- */
+function go(i,first){
+  i=Math.max(0,Math.min(STEPS.length-1,i));if(i===cur&&!first)return;cur=i;const st=STEPS[i],ch=chOf(i);
+  document.getElementById("kick").innerHTML=`<i style="background:${ch.c}"></i>${T(ch.en,ch.ar)} · ${st.k[AR?1:0]}`;
+  document.getElementById("title").textContent=st.t[AR?1:0];
+  document.getElementById("body").innerHTML=st.b[AR?1:0];
+  document.getElementById("ends").innerHTML=st.ends?`<a class="p" href="../web/${AR?"?lang=ar":""}">${T("Explore the map","استكشف الخريطة")} <span class="arr">→</span></a><a href="../paper/">${T("Read the paper","اقرأ الورقة")}</a><a href="../data/">${T("Data and code","البيانات والشيفرة")}</a>`:"";
+  const keys=st.key();document.getElementById("key").innerHTML=keys.map((r,k)=>`<div class="row" style="animation-delay:${k*70}ms"><i class="sw" style="background:${r.c}"></i><div class="lab"><b>${r.b}</b>${r.l}</div></div>`).join("")+(st.note?`<div class="note">${st.note[AR?1:0]}</div>`:"");
+  prog.querySelectorAll("button").forEach(b=>{const k=+b.dataset.i;b.className=k<i?"done":k===i?"on":"";b.setAttribute("aria-current",k===i?"step":"false")});
+  document.getElementById("prev").disabled=i===0;document.getElementById("nextl").textContent=i===STEPS.length-1?T("Open the map","افتح الخريطة"):T("Next","التالي");
+  history.replaceState(null,"","#step-"+(i+1));
+  if(innerWidth<=820){layout();draw();render(st.s,true)}else render(st.s,first);
+}
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>{if(cur===STEPS.length-1)location.href="../web/"+(AR?"?lang=ar":"");else go(cur+1)};
+addEventListener("keydown",e=>{const f=AR?"ArrowLeft":"ArrowRight",b=AR?"ArrowRight":"ArrowLeft";if(e.key===f||e.key===" "&&e.target===document.body){e.preventDefault();go(cur+1)}else if(e.key===b)go(cur-1);else if(e.key==="Escape")location.href="../"});
+let tx0=null;addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
+addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>60){(dx<0)!==AR?go(cur+1):go(cur-1)}tx0=null},{passive:true});
+
+KH.load("../").then(d=>{D=d;
+  S.s0=KH.solve(D,KH.openSet(D,"S0"));S.s1=KH.solve(D,KH.openSet(D,"S1b"));S.sr=KH.solve(D,KH.openSet(D,"S1b",D.robust));
+  S.st0=KH.stats(D,S.s0,5);S.st1=KH.stats(D,S.s1,5);S.str=KH.stats(D,S.sr,5);
+  S.dsh=[0,0,0,0];for(let i=0;i<D.n;i++){const d=S.s1.t[i]-S.s0.t[i];S.dsh[d<=.005?0:d<=2?1:d<=4?2:3]+=D.dem.pop[i]/D.P*100}
+  svg=d3.select("#vis");layout();draw();
+  const m=/step-(\d+)/.exec(location.hash);go(m?+m[1]-1:0,true);
+  document.getElementById("load").classList.add("gone");
+  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();draw();render(STEPS[cur].s,true)},150)});
+  document.title=document.title;window.READY=1;
+});
+</script>
+</body>
+</html>
