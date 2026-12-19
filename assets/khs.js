@@ -81,10 +81,25 @@ function basemap(g,proj,path,loc,w,h,id){
   return tg;
 }
 function credit(sel){sel.html('Basemap: Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors')}
+
+/* author signature: © line + LinkedIn and résumé icons */
+const SIG_CSS=`.sig{display:inline-flex;align-items:center;gap:10px;font:600 13px var(--sans,system-ui);color:#53606b;flex-wrap:wrap}
+.sig .who b{color:#16212b;font-weight:700}.sig .ic{display:inline-flex;gap:6px}
+.sig .ic a{width:26px;height:26px;display:inline-grid;place-items:center;border:1px solid #d3dbe2;background:#fff;color:#16212b;transition:background .2s,color .2s,border-color .2s}
+.sig .ic a:hover{background:#0A66C2;border-color:#0A66C2;color:#fff}.sig .ic a.cv:hover{background:#16212b;border-color:#16212b}
+.sig .ic svg{width:14px;height:14px;display:block}.sig a:focus-visible{outline:2px solid #0072B2;outline-offset:2px}`;
+function sig(el,opt){opt=opt||{};
+  if(!document.getElementById("sigcss")){const st=document.createElement("style");st.id="sigcss";st.textContent=SIG_CSS;document.head.appendChild(st)}
+  const ar=document.documentElement.lang==="ar";
+  const who=ar?'© 2026 <b>محمد الكامل</b> · أخصائي أول نظم معلومات جغرافية':'© 2026 <b>Mohamed Alkamel</b> · Senior GIS Specialist';
+  const li='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg>';
+  const cv='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c.6-3.9 3.9-6 8-6s7.4 2.1 8 6"/></svg>';
+  el.innerHTML=`<span class="sig"><span class="who">${who}</span><span class="ic"><a href="https://www.linkedin.com/in/alkamelgis/" target="_blank" rel="noopener" title="LinkedIn" aria-label="${ar?"حساب لينكدإن":"LinkedIn profile"}">${li}</a><a class="cv" href="https://alkamelgis.github.io/Resume/" target="_blank" rel="noopener" title="${ar?"السيرة الذاتية":"Résumé"}" aria-label="${ar?"السيرة الذاتية":"Résumé and profile"}">${cv}</a></span></span>`;
+}
 const fmt=(v,d=1)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const fint=v=>Math.round(v).toLocaleString("en-US");
 function lang(){let q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("kh_lang")}catch(e){}
   const L=(q||s)==="ar"?"ar":"en";try{localStorage.setItem("kh_lang",L)}catch(e){}document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";return L}
 function switchLang(L){try{localStorage.setItem("kh_lang",L==="ar"?"en":"ar")}catch(e){}const u=new URL(location.href);u.searchParams.set("lang",L==="ar"?"en":"ar");location.replace(u.toString())}
-window.KH={tiles,basemap,credit,C,CLS,tcol,dcol,load,openSet,solve,stats,hospital,star,glow,fmt,fint,lang,switchLang};
+window.KH={sig,tiles,basemap,credit,C,CLS,tcol,dcol,load,openSet,solve,stats,hospital,star,glow,fmt,fint,lang,switchLang};
 })();

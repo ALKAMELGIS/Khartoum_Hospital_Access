@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="assets/khs.js?v=4"></script>
+<script src="assets/khs.js?v=6"></script>
 <script>window.LANG=KH.lang()</script>
 <style>
 :root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#f42f95;--t5:#a6e8cf;
@@ -60,6 +60,7 @@ h2{font:700 28px/1.15 var(--serif);margin:0 0 18px}
 .steps b{display:block;font:700 18px var(--serif);color:var(--ink);margin-bottom:4px}
 .steps b::before{counter-increment:s;content:counter(s) " · ";color:var(--ink3)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--ink2);display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.sigrow{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
 footer code{font-size:13px;background:#fff;padding:2px 5px}
 @media (max-width:900px){.hero{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-inline-start:0;padding-inline-start:0}.cards,.steps{grid-template-columns:1fr 1fr}footer{grid-template-columns:1fr}}
 @media (max-width:560px){.wrap{padding:0 16px}header nav{gap:12px;font-size:14px}header nav a.h{display:none}.cards,.steps{grid-template-columns:1fr}.nums b{font-size:34px}#mini{height:420px}}
@@ -83,7 +84,7 @@ footer code{font-size:13px;background:#fff;padding:2px 5px}
 <section class="cards" id="cards"></section>
 <h2 id="hMeth"></h2>
 <section class="steps" id="steps"></section>
-<footer><div id="cite"></div><div id="lic"></div></footer>
+<footer><div id="cite"></div><div id="lic"></div><div id="sig" class="sigrow"></div></footer>
 </div>
 <script>
 const AR=LANG==="ar",T=(e,a)=>AR?a:e,C=KH.C,q=s=>document.querySelector(s),L=AR?"?lang=ar":"";
@@ -126,7 +127,7 @@ function paint(){q("#mtog").querySelectorAll("button").forEach(b=>b.classList.to
   dots.transition().duration(600).attr("fill",i=>KH.tcol(S.t[i]));
   fac.selectAll("*").remove();
   D.fac.forEach(f=>{const [x,y]=proj(f.xy);if(f.h)KH.hospital(fac,x,y,{closed:mode!=="S0"&&D.closed.S1b.includes(f.code),size:13});else if(mode==="plan"&&D.robust.includes(f.code))KH.star(fac,x,y,{rec:1,area:260})})}
-KH.load("").then(d=>{D=d;KH.credit(d3.select("#osm"));const svg=d3.select("#mini");const r=svg.node().getBoundingClientRect();
+KH.load("").then(d=>{D=d;KH.sig(q("#sig"));KH.credit(d3.select("#osm"));const svg=d3.select("#mini");const r=svg.node().getBoundingClientRect();
   proj=d3.geoMercator().fitExtent([[10,10],[r.width-10,r.height-10]],{type:"Feature",geometry:D.loc});const path=d3.geoPath(proj);
   KH.basemap(svg.append("g"),proj,path,D.loc,r.width,r.height,"g1");
   const rs=d3.scaleSqrt().domain([0,30000]).range([0,8]);

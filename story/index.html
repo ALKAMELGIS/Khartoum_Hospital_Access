@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="../assets/khs.js?v=5"></script>
+<script src="../assets/khs.js?v=6"></script>
 <script>window.LANG=KH.lang()</script>
 <style>
 /* VOICE a guided read: one finding per step, the numbers from the paper
@@ -49,13 +49,13 @@ html[lang=ar] h1{letter-spacing:0;line-height:1.35}
 .key .lab b{display:block;font:700 21px/1.15 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 .key .note{font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.4}
 @keyframes in{to{opacity:1;transform:none}}
-.nav{position:fixed;inset-inline-start:32px;bottom:calc(52px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:5}
+.nav{position:fixed;inset-inline-start:32px;bottom:calc(56px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:5}
 .nav button{height:46px;border:0;cursor:pointer;font:600 17px var(--sans);display:inline-flex;align-items:center;gap:12px}
 #prev{width:46px;justify-content:center;background:#fff;color:var(--ink)}#prev:disabled{opacity:.5;cursor:default}
 #next{background:var(--ink);color:#fff;padding:0 18px}
 html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.credit{position:fixed;inset-inline-start:32px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--ink3);z-index:5}
+.credit{position:fixed;inset-inline-start:32px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;margin:0}
 .osm{position:fixed;inset-inline-end:24px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--ink3);z-index:5;margin:0}.osm a{color:var(--ink3)}
 .load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;font:600 18px var(--serif);color:var(--ink2);transition:opacity .4s}
 .load.gone{opacity:0;pointer-events:none}
@@ -69,7 +69,7 @@ svg text{font-family:var(--sans)}
   .key{position:absolute;inset-inline:16px;width:auto;display:flex;flex-wrap:wrap;gap:4px 16px}
   .key .row{margin:0}.key .lab b{font-size:17px}.key .sw{min-height:28px}
   .prog{inset-inline:16px 16px;top:12px}.top{top:24px;inset-inline-end:16px;gap:14px}.text{top:64px}
-  .nav{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.credit{display:none}
+  .nav{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.credit{position:absolute;inset-inline-start:16px;bottom:auto;top:calc(100% - 4px)}.osm{display:none}
   #vis{position:absolute}
 }
 </style>
@@ -96,8 +96,7 @@ let D,S={},W,H,proj,path,svg,L={},cur=-1,box;
 document.getElementById("langb").textContent=AR?"English":"عربي";
 document.getElementById("langb").onclick=()=>KH.switchLang(LANG);
 document.getElementById("tomap").innerHTML=T("Map","الخريطة")+' <span style="font-size:12px">✕</span>';
-document.getElementById("credit").textContent=T("Alkamel & Ganawa · University of Khartoum · drive times from ArcGIS Network Analyst · population census 2008",
-  "الكامل وقناوة · جامعة الخرطوم · أزمنة القيادة من ArcGIS Network Analyst · السكان من تعداد 2008");
+KH.sig(document.getElementById("credit"));
 document.getElementById("load").textContent=T("Loading Khartoum…","جارٍ تحميل الخرطوم…");
 
 const tc=(st)=>[{c:C.t5,v:st.share[0],en:"within 5 min",ar:"خلال 5 دقائق"},{c:C.t10,v:st.share[1],en:"5 to 10 min",ar:"من 5 إلى 10 دقائق"},
@@ -323,7 +322,7 @@ KH.load("../").then(d=>{D=d;
   S.s0=KH.solve(D,KH.openSet(D,"S0"));S.s1=KH.solve(D,KH.openSet(D,"S1b"));S.sr=KH.solve(D,KH.openSet(D,"S1b",D.robust));
   S.st0=KH.stats(D,S.s0,5);S.st1=KH.stats(D,S.s1,5);S.str=KH.stats(D,S.sr,5);
   S.dsh=[0,0,0,0];for(let i=0;i<D.n;i++){const d=S.s1.t[i]-S.s0.t[i];S.dsh[d<=.005?0:d<=2?1:d<=4?2:3]+=D.dem.pop[i]/D.P*100}
-  KH.credit(d3.select("#osm"));svg=d3.select("#vis");layout();draw();
+  KH.credit(d3.select("#osm"));d3.select("#osm").html(T("Drive times: ArcGIS Network Analyst · population: census 2008 · ","أزمنة القيادة: ArcGIS Network Analyst · السكان: تعداد 2008 · ")+d3.select("#osm").html());svg=d3.select("#vis");layout();draw();
   const m=/step-(\d+)/.exec(location.hash);go(m?+m[1]-1:0,true);
   document.getElementById("load").classList.add("gone");
   let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();draw();render(STEPS[cur].s,true)},150)});

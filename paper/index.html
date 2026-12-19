@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/page.css">
-<script src="../assets/khs.js?v=4"></script><script>window.LANG=KH.lang()</script>
+<script src="../assets/khs.js?v=6"></script><script>window.LANG=KH.lang()</script>
 </head>
 <body>
 <header><a class="brand" href="../" data-en="Hospital access in wartime Khartoum" data-ar="الوصول إلى المستشفيات في الخرطوم زمن الحرب"></a>
@@ -43,11 +43,12 @@
 population-weighted location-allocation analysis of Khartoum Locality, Sudan.
 Manuscript under peer review; 2026.</pre>
 <p class="note" data-en="The full text will be linked here when the article or its preprint is published. Until then, the abstract, figures, data and code on this site are available for review." data-ar="سيُضاف رابط النص الكامل هنا عند نشر المقال أو نسخته الأولية. وحتى ذلك الحين، الملخص والأشكال والبيانات والشيفرة في هذا الموقع متاحة للمراجعة."></p>
+<div id="sig" style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line)"></div>
 </main>
 <script>
 const AR=LANG==="ar";document.querySelectorAll("[data-en]").forEach(e=>e.textContent=AR?e.dataset.ar:e.dataset.en);
 document.querySelectorAll("nav a,header .brand").forEach(a=>{if(AR)a.href+=(a.href.includes("?")?"&":"?")+"lang=ar"});
-const b=document.getElementById("langb");b.textContent=AR?"English":"عربي";b.onclick=()=>KH.switchLang(LANG);
+KH.sig(document.getElementById("sig"));const b=document.getElementById("langb");b.textContent=AR?"English":"عربي";b.onclick=()=>KH.switchLang(LANG);
 if(AR){const s=document.getElementById("arsum");s.parentNode.insertBefore(s,document.querySelector(".abs"))}
 </script>
 </body>
