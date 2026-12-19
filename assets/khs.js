@@ -77,7 +77,7 @@ function basemap(g,proj,path,loc,w,h,id){
   const tg=g.append("g").attr("class","tiles").style("filter","grayscale(1) contrast(.92)");tiles(tg,proj,w,h);
   g.append("path").attr("d",`M-20000,-20000H20000V20000H-20000Z`+path(loc)).attr("fill-rule","evenodd").attr("fill","#eceff1").attr("opacity",.62);
   const gl=glow(g,id);g.append("path").datum(loc).attr("d",path).attr("fill","none").attr("stroke","#1d2a2a").attr("stroke-width",6).attr("opacity",.10).attr("filter",gl);
-  g.append("path").datum(loc).attr("d",path).attr("fill","#fff").attr("fill-opacity",.38).attr("stroke","#5f6b72").attr("stroke-width",1.1).attr("vector-effect","non-scaling-stroke");
+  g.append("path").datum(loc).attr("d",path).attr("fill","#fff").attr("fill-opacity",.16).attr("stroke","#5f6b72").attr("stroke-width",1.1).attr("vector-effect","non-scaling-stroke");
   return tg;
 }
 function credit(sel){sel.html('Basemap: Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors')}
